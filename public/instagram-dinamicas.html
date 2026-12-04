@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Casa Gaviota — Dinámicas de Instagram</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
   <style>
     /* ═══════════════════════════════════════════════════════════════════════
        ESTILOS BASE DEL CONTENEDOR INDEPENDIENTE (mismas variables que admin.html)
@@ -29,8 +32,17 @@
       --font-body: 'DM Sans', sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { min-height: 100%; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
     body {
       font-family: var(--font-body);
       background-color: var(--bg);
@@ -63,8 +75,18 @@
       border-radius: 18px;
       pointer-events: none;
     }
-    .standalone-deco.d1 { top: -30px; right: 20px; }
-    .standalone-deco.d2 { bottom: 110px; right: -25px; width: 52px; height: 52px; }
+
+    .standalone-deco.d1 {
+      top: -30px;
+      right: 20px;
+    }
+
+    .standalone-deco.d2 {
+      bottom: 110px;
+      right: -25px;
+      width: 52px;
+      height: 52px;
+    }
 
     .standalone-logo {
       background: #ffffff;
@@ -77,7 +99,12 @@
       position: relative;
       z-index: 2;
     }
-    .standalone-logo img { height: 32px; width: auto; display: block; }
+
+    .standalone-logo img {
+      height: 32px;
+      width: auto;
+      display: block;
+    }
 
     .standalone-eyebrow {
       font-size: 0.72rem;
@@ -88,6 +115,7 @@
       position: relative;
       z-index: 2;
     }
+
     .standalone-side h1 {
       font-family: var(--font-display);
       font-weight: 400;
@@ -97,6 +125,7 @@
       position: relative;
       z-index: 2;
     }
+
     .standalone-side p {
       font-size: 0.88rem;
       line-height: 1.55;
@@ -116,7 +145,11 @@
       position: relative;
       z-index: 2;
     }
-    .standalone-user b { display: block; font-size: 0.88rem; }
+
+    .standalone-user b {
+      display: block;
+      font-size: 0.88rem;
+    }
 
     .standalone-nav {
       display: flex;
@@ -126,6 +159,7 @@
       position: relative;
       z-index: 2;
     }
+
     .standalone-nav-item {
       display: flex;
       align-items: center;
@@ -143,7 +177,12 @@
       font-family: inherit;
       text-align: left;
     }
-    .standalone-nav-item:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+    .standalone-nav-item:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
     .standalone-nav-item.active {
       background: var(--primary);
       border-color: var(--primary);
@@ -160,12 +199,18 @@
       color: rgba(253, 244, 248, 0.82);
       line-height: 1.5;
     }
-    .standalone-foot strong { color: #fff; display: block; margin-bottom: 4px; }
+
+    .standalone-foot strong {
+      color: #fff;
+      display: block;
+      margin-bottom: 4px;
+    }
 
     .standalone-main {
       padding: 36px 36px 56px;
       overflow-y: auto;
     }
+
     .standalone-card {
       width: 100%;
       max-width: 1140px;
@@ -178,17 +223,33 @@
     }
 
     @media (max-width: 960px) {
-      .standalone-shell { grid-template-columns: 1fr; }
-      .standalone-side { padding: 24px 22px; }
-      .standalone-foot { display: none; }
-      .standalone-main { padding: 20px 16px 40px; }
-      .standalone-card { padding: 22px 18px; }
+      .standalone-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .standalone-side {
+        padding: 24px 22px;
+      }
+
+      .standalone-foot {
+        display: none;
+      }
+
+      .standalone-main {
+        padding: 20px 16px 40px;
+      }
+
+      .standalone-card {
+        padding: 22px 18px;
+      }
     }
 
     /* ═══════════════════════════════════════════════════════════════════════
        INICIO CSS TRASPASABLE A admin.html (todo con prefijo .ig-*)
        ═══════════════════════════════════════════════════════════════════════ */
-    .ig-hidden { display: none !important; }
+    .ig-hidden {
+      display: none !important;
+    }
 
     .ig-head {
       display: flex;
@@ -198,6 +259,7 @@
       flex-wrap: wrap;
       margin-bottom: 20px;
     }
+
     .ig-kicker {
       display: inline-block;
       font-size: 0.68rem;
@@ -210,6 +272,7 @@
       font-weight: 700;
       margin-bottom: 8px;
     }
+
     .ig-head h2 {
       font-family: var(--font-display);
       font-weight: 400;
@@ -217,6 +280,7 @@
       color: var(--primary);
       line-height: 1.15;
     }
+
     .ig-head p {
       color: var(--text-muted);
       font-size: 0.9rem;
@@ -224,6 +288,7 @@
       max-width: 64ch;
       line-height: 1.5;
     }
+
     .ig-head-actions {
       display: flex;
       gap: 10px;
@@ -245,10 +310,32 @@
       border: 1px solid var(--border);
       background: #FFFAFD;
     }
-    .ig-conn-bar.live { background: var(--teal-pale); border-color: #B4DFDC; color: #0E6E75; }
-    .ig-conn-bar.demo { background: #FFF8EC; border-color: #F6DCAA; color: #7D5511; }
-    .ig-conn-bar.error { background: #FBEEEE; border-color: #E3C6C4; color: #8C3A35; }
-    .ig-conn-info { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .ig-conn-bar.live {
+      background: var(--teal-pale);
+      border-color: #B4DFDC;
+      color: #0E6E75;
+    }
+
+    .ig-conn-bar.demo {
+      background: #FFF8EC;
+      border-color: #F6DCAA;
+      color: #7D5511;
+    }
+
+    .ig-conn-bar.error {
+      background: #FBEEEE;
+      border-color: #E3C6C4;
+      color: #8C3A35;
+    }
+
+    .ig-conn-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .ig-conn-avatar {
       width: 34px;
       height: 34px;
@@ -257,7 +344,13 @@
       border: 2px solid #fff;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
     }
-    .ig-conn-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .ig-conn-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
 
     /* Tarjeta compacta de acceso (solo cuando se abre separado sin sesión de admin.html) */
     .ig-login-box {
@@ -268,6 +361,7 @@
       padding: 26px 28px;
       background: #FFFCFE;
     }
+
     .ig-login-box h3 {
       font-family: var(--font-display);
       font-weight: 400;
@@ -275,7 +369,14 @@
       color: var(--primary);
       margin-bottom: 6px;
     }
-    .ig-login-box p { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 18px; line-height: 1.5; }
+
+    .ig-login-box p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
     .ig-login-alt {
       display: flex;
       justify-content: space-between;
@@ -285,7 +386,9 @@
       margin-top: 14px;
       font-size: 0.82rem;
     }
-    .ig-login-alt a, .ig-login-alt button {
+
+    .ig-login-alt a,
+    .ig-login-alt button {
       color: var(--text-muted);
       background: none;
       border: none;
@@ -293,7 +396,11 @@
       text-decoration: underline;
       cursor: pointer;
     }
-    .ig-login-alt a:hover, .ig-login-alt button:hover { color: var(--primary-dark); }
+
+    .ig-login-alt a:hover,
+    .ig-login-alt button:hover {
+      color: var(--primary-dark);
+    }
 
     /* Alerta */
     .ig-alert {
@@ -304,9 +411,22 @@
       display: none;
       line-height: 1.45;
     }
-    .ig-alert.show { display: block; }
-    .ig-alert.ok { background: var(--teal-pale); color: #0E6E75; border: 1px solid #B8E0DE; }
-    .ig-alert.err { background: #FBEEEE; color: #8C3A35; border: 1px solid #E3C6C4; }
+
+    .ig-alert.show {
+      display: block;
+    }
+
+    .ig-alert.ok {
+      background: var(--teal-pale);
+      color: #0E6E75;
+      border: 1px solid #B8E0DE;
+    }
+
+    .ig-alert.err {
+      background: #FBEEEE;
+      color: #8C3A35;
+      border: 1px solid #E3C6C4;
+    }
 
     /* Botones */
     .ig-btn {
@@ -327,20 +447,42 @@
       box-shadow: 0 5px 14px rgba(22, 170, 180, 0.25);
       text-decoration: none;
     }
-    .ig-btn:hover { transform: translateY(-1px); box-shadow: 0 7px 18px rgba(22, 170, 180, 0.35); }
-    .ig-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .ig-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 7px 18px rgba(22, 170, 180, 0.35);
+    }
+
+    .ig-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
     .ig-btn.primary {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
       box-shadow: 0 5px 14px rgba(214, 51, 129, 0.26);
     }
-    .ig-btn.primary:hover { box-shadow: 0 7px 18px rgba(214, 51, 129, 0.36); }
+
+    .ig-btn.primary:hover {
+      box-shadow: 0 7px 18px rgba(214, 51, 129, 0.36);
+    }
+
     .ig-btn.secondary {
       background: #fff;
       color: var(--text);
       border: 1.5px solid var(--border);
       box-shadow: none;
     }
-    .ig-btn.secondary:hover { border-color: var(--teal); color: var(--teal-hover); transform: none; box-shadow: none; }
+
+    .ig-btn.secondary:hover {
+      border-color: var(--teal);
+      color: var(--teal-hover);
+      transform: none;
+      box-shadow: none;
+    }
+
     .ig-btn.ghost {
       background: transparent;
       color: var(--text-muted);
@@ -349,10 +491,33 @@
       padding: 7px 12px;
       font-size: 0.83rem;
     }
-    .ig-btn.ghost:hover { background: #FDF4F8; color: var(--primary-dark); transform: none; box-shadow: none; }
-    .ig-btn.sm { padding: 7px 12px; font-size: 0.81rem; border-radius: 9px; box-shadow: none; }
-    .ig-btn.danger { background: #fff; color: #8C3A35; border: 1.5px solid #E3C6C4; box-shadow: none; }
-    .ig-btn.danger:hover { background: #FBEEEE; transform: none; box-shadow: none; }
+
+    .ig-btn.ghost:hover {
+      background: #FDF4F8;
+      color: var(--primary-dark);
+      transform: none;
+      box-shadow: none;
+    }
+
+    .ig-btn.sm {
+      padding: 7px 12px;
+      font-size: 0.81rem;
+      border-radius: 9px;
+      box-shadow: none;
+    }
+
+    .ig-btn.danger {
+      background: #fff;
+      color: #8C3A35;
+      border: 1.5px solid #E3C6C4;
+      box-shadow: none;
+    }
+
+    .ig-btn.danger:hover {
+      background: #FBEEEE;
+      transform: none;
+      box-shadow: none;
+    }
 
     /* Tarjetas de resumen */
     .ig-stats {
@@ -361,12 +526,14 @@
       gap: 12px;
       margin-bottom: 20px;
     }
+
     .ig-stat {
       background: #FFFAFD;
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px 16px;
     }
+
     .ig-stat-lbl {
       font-size: 0.74rem;
       color: var(--text-muted);
@@ -374,6 +541,7 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
+
     .ig-stat-num {
       font-family: var(--font-display);
       font-size: 1.8rem;
@@ -381,8 +549,16 @@
       margin-top: 4px;
       line-height: 1.1;
     }
-    .ig-stat-num.teal { color: var(--teal-hover); }
-    .ig-stat-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 4px; }
+
+    .ig-stat-num.teal {
+      color: var(--teal-hover);
+    }
+
+    .ig-stat-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
 
     /* Barra de filtros */
     .ig-toolbar {
@@ -393,6 +569,7 @@
       flex-wrap: wrap;
       margin-bottom: 16px;
     }
+
     .ig-tabs {
       display: inline-flex;
       background: #FDF4F8;
@@ -401,6 +578,7 @@
       padding: 3px;
       gap: 3px;
     }
+
     .ig-tab {
       border: none;
       background: transparent;
@@ -413,7 +591,13 @@
       cursor: pointer;
       transition: all 0.15s;
     }
-    .ig-tab.active { background: #fff; color: var(--primary-dark); box-shadow: 0 2px 6px rgba(58, 36, 48, 0.08); }
+
+    .ig-tab.active {
+      background: #fff;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(58, 36, 48, 0.08);
+    }
+
     .ig-search {
       flex: 1;
       max-width: 320px;
@@ -426,7 +610,10 @@
       color: var(--text);
       outline: none;
     }
-    .ig-search:focus { border-color: var(--teal); }
+
+    .ig-search:focus {
+      border-color: var(--teal);
+    }
 
     /* Miniatura / Portada (soporta imagen real de IG + degradado de respaldo) */
     .ig-media-box {
@@ -441,6 +628,7 @@
       background-size: cover;
       background-position: center;
     }
+
     .ig-media-box img {
       position: absolute;
       inset: 0;
@@ -450,6 +638,7 @@
       display: block;
       z-index: 1;
     }
+
     .ig-media-fallback {
       position: relative;
       z-index: 0;
@@ -457,6 +646,7 @@
       line-height: 1.28;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
     }
+
     .ig-thumb-type {
       position: absolute;
       top: 7px;
@@ -470,6 +660,7 @@
       border-radius: 6px;
       letter-spacing: 0.03em;
     }
+
     .ig-thumb-status {
       position: absolute;
       top: 7px;
@@ -481,9 +672,26 @@
       border-radius: 999px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     }
-    .ig-thumb-status.on { background: #16AAB4; color: #fff; }
-    .ig-thumb-status.paused { background: #6B5B64; color: #fff; }
-    .ig-thumb-status.none { background: rgba(255, 255, 255, 0.92); color: var(--text); }
+
+    .ig-thumb-status.on {
+      background: #16AAB4;
+      color: #fff;
+    }
+
+    .ig-thumb-status.paused {
+      background: #6B5B64;
+      color: #fff;
+    }
+
+    .ig-thumb-status.expired {
+      background: #D97706;
+      color: #fff;
+    }
+
+    .ig-thumb-status.none {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+    }
 
     /* Galería principal de publicaciones reales */
     .ig-feed-grid {
@@ -491,6 +699,7 @@
       grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
       gap: 16px;
     }
+
     .ig-feed-card {
       border: 1.5px solid var(--border);
       border-radius: 15px;
@@ -500,9 +709,21 @@
       flex-direction: column;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .ig-feed-card:hover { border-color: #E2B8CE; box-shadow: 0 8px 22px rgba(166, 42, 108, 0.08); }
-    .ig-feed-card.has-active { border-color: #8FD5D1; }
-    .ig-feed-cover { height: 210px; font-size: 0.88rem; }
+
+    .ig-feed-card:hover {
+      border-color: #E2B8CE;
+      box-shadow: 0 8px 22px rgba(166, 42, 108, 0.08);
+    }
+
+    .ig-feed-card.has-active {
+      border-color: #8FD5D1;
+    }
+
+    .ig-feed-cover {
+      height: 210px;
+      font-size: 0.88rem;
+    }
+
     .ig-feed-body {
       padding: 13px 14px 14px;
       display: flex;
@@ -510,6 +731,7 @@
       gap: 9px;
       flex: 1;
     }
+
     .ig-feed-date-row {
       display: flex;
       align-items: center;
@@ -518,8 +740,17 @@
       font-size: 0.74rem;
       color: var(--text-muted);
     }
-    .ig-feed-date-row a { color: var(--teal-hover); text-decoration: none; font-weight: 600; }
-    .ig-feed-date-row a:hover { text-decoration: underline; }
+
+    .ig-feed-date-row a {
+      color: var(--teal-hover);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .ig-feed-date-row a:hover {
+      text-decoration: underline;
+    }
+
     .ig-feed-cap {
       font-size: 0.83rem;
       color: var(--text);
@@ -530,6 +761,7 @@
       overflow: hidden;
       min-height: 3.4em;
     }
+
     .ig-feed-foot {
       margin-top: auto;
       padding-top: 8px;
@@ -552,6 +784,7 @@
       grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
       gap: 16px;
     }
+
     .ig-skeleton {
       height: 330px;
       border-radius: 15px;
@@ -559,13 +792,24 @@
       background-size: 200% 100%;
       animation: igShimmer 1.3s infinite;
     }
+
     @keyframes igShimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
+      0% {
+        background-position: 200% 0;
+      }
+
+      100% {
+        background-position: -200% 0;
+      }
     }
 
     /* Lista de dinámicas */
-    .ig-list { display: flex; flex-direction: column; gap: 12px; }
+    .ig-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
     .ig-empty {
       text-align: center;
       padding: 42px 20px;
@@ -574,8 +818,19 @@
       background: #FFFAFD;
       color: var(--text-muted);
     }
-    .ig-empty h3 { font-family: var(--font-display); color: var(--primary); font-size: 1.4rem; margin-bottom: 6px; font-weight: 400; }
-    .ig-empty p { font-size: 0.9rem; margin-bottom: 16px; }
+
+    .ig-empty h3 {
+      font-family: var(--font-display);
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+      font-weight: 400;
+    }
+
+    .ig-empty p {
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
 
     .ig-item {
       display: grid;
@@ -588,8 +843,16 @@
       background: #fff;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .ig-item:hover { border-color: #E2B8CE; box-shadow: 0 6px 18px rgba(166, 42, 108, 0.06); }
-    .ig-item.paused { opacity: 0.78; background: #FCFAFB; }
+
+    .ig-item:hover {
+      border-color: #E2B8CE;
+      box-shadow: 0 6px 18px rgba(166, 42, 108, 0.06);
+    }
+
+    .ig-item.paused {
+      opacity: 0.78;
+      background: #FCFAFB;
+    }
 
     .ig-thumb {
       width: 84px;
@@ -600,7 +863,10 @@
       flex-shrink: 0;
     }
 
-    .ig-item-body { min-width: 0; }
+    .ig-item-body {
+      min-width: 0;
+    }
+
     .ig-item-top {
       display: flex;
       align-items: center;
@@ -608,7 +874,13 @@
       flex-wrap: wrap;
       margin-bottom: 5px;
     }
-    .ig-item-title { font-weight: 700; font-size: 1rem; color: var(--text); }
+
+    .ig-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
     .ig-badge {
       display: inline-flex;
       align-items: center;
@@ -618,10 +890,31 @@
       padding: 3px 9px;
       border-radius: 20px;
     }
-    .ig-badge.on { background: var(--teal-pale); color: #0E6E75; }
-    .ig-badge.off { background: #EFEAED; color: #75646E; }
-    .ig-badge.follow { background: #FDE7F1; color: var(--primary-dark); }
-    .ig-badge.global { background: #EDE9FE; color: #5B21B6; }
+
+    .ig-badge.on {
+      background: var(--teal-pale);
+      color: #0E6E75;
+    }
+
+    .ig-badge.off {
+      background: #EFEAED;
+      color: #75646E;
+    }
+
+    .ig-badge.expired {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .ig-badge.follow {
+      background: #FDE7F1;
+      color: var(--primary-dark);
+    }
+
+    .ig-badge.global {
+      background: #EDE9FE;
+      color: #5B21B6;
+    }
 
     .ig-item-caption {
       font-size: 0.83rem;
@@ -631,7 +924,15 @@
       text-overflow: ellipsis;
       margin-bottom: 8px;
     }
-    .ig-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+
+    .ig-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
     .ig-kw {
       font-size: 0.75rem;
       font-weight: 600;
@@ -641,6 +942,7 @@
       padding: 2px 9px;
       border-radius: 8px;
     }
+
     .ig-meta {
       display: flex;
       gap: 14px;
@@ -648,7 +950,10 @@
       font-size: 0.78rem;
       color: var(--text-muted);
     }
-    .ig-meta strong { color: var(--text); }
+
+    .ig-meta strong {
+      color: var(--text);
+    }
 
     .ig-item-right {
       display: flex;
@@ -656,7 +961,13 @@
       align-items: flex-end;
       gap: 10px;
     }
-    .ig-item-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+    .ig-item-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
 
     /* Switch */
     .ig-switch-wrap {
@@ -668,13 +979,20 @@
       font-weight: 600;
       user-select: none;
     }
+
     .ig-switch {
       position: relative;
       width: 42px;
       height: 24px;
       flex-shrink: 0;
     }
-    .ig-switch input { opacity: 0; width: 0; height: 0; }
+
+    .ig-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
     .ig-slider {
       position: absolute;
       inset: 0;
@@ -682,6 +1000,7 @@
       border-radius: 999px;
       transition: background 0.2s;
     }
+
     .ig-slider::before {
       content: "";
       position: absolute;
@@ -694,8 +1013,14 @@
       transition: transform 0.2s;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
     }
-    .ig-switch input:checked + .ig-slider { background: var(--teal); }
-    .ig-switch input:checked + .ig-slider::before { transform: translateX(18px); }
+
+    .ig-switch input:checked+.ig-slider {
+      background: var(--teal);
+    }
+
+    .ig-switch input:checked+.ig-slider::before {
+      transform: translateX(18px);
+    }
 
     /* ─── Vista de editor + vista previa en vivo ─── */
     .ig-editor-layout {
@@ -712,6 +1037,7 @@
       margin-bottom: 16px;
       background: #FFFCFE;
     }
+
     .ig-section-head {
       display: flex;
       align-items: center;
@@ -719,6 +1045,7 @@
       gap: 10px;
       margin-bottom: 12px;
     }
+
     .ig-section-title {
       font-weight: 700;
       font-size: 0.95rem;
@@ -727,6 +1054,7 @@
       align-items: center;
       gap: 8px;
     }
+
     .ig-step-num {
       width: 22px;
       height: 22px;
@@ -739,21 +1067,35 @@
       justify-content: center;
       font-weight: 700;
     }
-    .ig-help { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px; line-height: 1.45; }
 
-    .ig-field { margin-bottom: 14px; }
-    .ig-field:last-child { margin-bottom: 0; }
-    .ig-field label {
+    .ig-help {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .ig-field {
+      margin-bottom: 14px;
+    }
+
+    .ig-field:last-child {
+      margin-bottom: 0;
+    }
+
+    .ig-field>label:not(.ig-switch-wrap) {
       display: block;
       font-size: 0.83rem;
       font-weight: 600;
       margin-bottom: 6px;
       color: var(--text);
     }
+
     .ig-field input[type="text"],
     .ig-field input[type="password"],
     .ig-field input[type="url"],
     .ig-field input[type="date"],
+    .ig-field input[type="time"],
     .ig-field select,
     .ig-field textarea {
       width: 100%;
@@ -767,14 +1109,113 @@
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .ig-field textarea { min-height: 76px; resize: vertical; line-height: 1.45; }
-    .ig-field input:focus, .ig-field select:focus, .ig-field textarea:focus {
+
+    .ig-field textarea {
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .ig-field input:focus,
+    .ig-field select:focus,
+    .ig-field textarea:focus {
       border-color: var(--teal);
       box-shadow: 0 0 0 3px rgba(22, 170, 180, 0.12);
     }
-    .ig-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .ig-char-count { font-size: 0.74rem; color: var(--text-muted); text-align: right; margin-top: 4px; }
-    .ig-char-count.warn { color: #B45309; font-weight: 600; }
+
+    .ig-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .ig-row-3 {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 0.85fr;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .ig-row-2:last-child,
+    .ig-row-3:last-child {
+      margin-bottom: 0;
+    }
+
+    .ig-row-2 .ig-field,
+    .ig-row-3 .ig-field {
+      margin-bottom: 0;
+    }
+
+    .ig-char-count {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    .ig-char-count.warn {
+      color: #B45309;
+      font-weight: 600;
+    }
+
+    /* Botón de información (i) y panel explicativo */
+    .ig-info-btn {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      border: 1.5px solid var(--teal);
+      background: var(--teal-pale);
+      color: #0E6E75;
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .ig-info-btn:hover,
+    .ig-info-btn.open {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .ig-info-box {
+      background: #F4FBFB;
+      border: 1px solid #B8E0DE;
+      color: #164E54;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.81rem;
+      line-height: 1.5;
+      margin-bottom: 13px;
+    }
+
+    .ig-info-box ul {
+      margin: 6px 0 0 18px;
+    }
+
+    .ig-info-box li {
+      margin-bottom: 4px;
+    }
+
+    .ig-warn-banner {
+      background: #FFF8EC;
+      border: 1px solid #F6DCAA;
+      color: #7D5511;
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
 
     /* Post seleccionado */
     .ig-selected-post {
@@ -786,9 +1227,25 @@
       border-radius: 12px;
       background: #fff;
     }
-    .ig-selected-post .ig-thumb { width: 70px; height: 70px; border-radius: 10px; font-size: 0.62rem; }
-    .ig-selected-info { flex: 1; min-width: 0; }
-    .ig-selected-info strong { display: block; font-size: 0.9rem; margin-bottom: 3px; }
+
+    .ig-selected-post .ig-thumb {
+      width: 70px;
+      height: 70px;
+      border-radius: 10px;
+      font-size: 0.62rem;
+    }
+
+    .ig-selected-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ig-selected-info strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 3px;
+    }
+
     .ig-selected-info span {
       display: block;
       font-size: 0.8rem;
@@ -799,9 +1256,21 @@
     }
 
     /* Listas dinámicas */
-    .ig-dyn-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-    .ig-dyn-row { display: flex; gap: 8px; align-items: center; }
-    .ig-dyn-row input, .ig-link-row input {
+    .ig-dyn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ig-dyn-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .ig-dyn-row input,
+    .ig-link-row input {
       width: 100%;
       padding: 9px 11px;
       border: 1.5px solid var(--border);
@@ -812,13 +1281,19 @@
       outline: none;
       background: #fff;
     }
-    .ig-dyn-row input:focus, .ig-link-row input:focus { border-color: var(--teal); }
+
+    .ig-dyn-row input:focus,
+    .ig-link-row input:focus {
+      border-color: var(--teal);
+    }
+
     .ig-link-row {
       display: grid;
       grid-template-columns: 1fr 1.4fr auto;
       gap: 8px;
       align-items: center;
     }
+
     .ig-icon-btn {
       width: 34px;
       height: 34px;
@@ -830,7 +1305,12 @@
       font-size: 0.95rem;
       flex-shrink: 0;
     }
-    .ig-icon-btn:hover { background: #FBEEEE; border-color: #E3C6C4; }
+
+    .ig-icon-btn:hover {
+      background: #FBEEEE;
+      border-color: #E3C6C4;
+    }
+
     .ig-add-dashed {
       width: 100%;
       border: 1.5px dashed var(--teal);
@@ -843,7 +1323,10 @@
       font-size: 0.85rem;
       font-weight: 600;
     }
-    .ig-add-dashed:hover { background: #CFEFED; }
+
+    .ig-add-dashed:hover {
+      background: #CFEFED;
+    }
 
     .ig-follow-box {
       margin-top: 12px;
@@ -860,7 +1343,11 @@
     }
 
     /* ─── Simulador / Vista previa de teléfono ─── */
-    .ig-preview-sticky { position: sticky; top: 20px; }
+    .ig-preview-sticky {
+      position: sticky;
+      top: 20px;
+    }
+
     .ig-phone {
       background: #1B1519;
       border-radius: 28px;
@@ -868,6 +1355,7 @@
       box-shadow: 0 18px 40px rgba(58, 36, 48, 0.22);
       color: #fff;
     }
+
     .ig-phone-screen {
       background: #fff;
       color: #1F1F1F;
@@ -877,6 +1365,7 @@
       display: flex;
       flex-direction: column;
     }
+
     .ig-phone-top {
       background: #FAFAFA;
       border-bottom: 1px solid #EFEFEF;
@@ -887,6 +1376,7 @@
       font-size: 0.78rem;
       font-weight: 700;
     }
+
     .ig-phone-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -894,6 +1384,7 @@
       padding: 4px;
       gap: 4px;
     }
+
     .ig-phone-tab {
       border: none;
       background: transparent;
@@ -905,7 +1396,12 @@
       color: #6B5B64;
       cursor: pointer;
     }
-    .ig-phone-tab.active { background: #fff; color: var(--primary-dark); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }
+
+    .ig-phone-tab.active {
+      background: #fff;
+      color: var(--primary-dark);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
 
     .ig-phone-body {
       padding: 12px;
@@ -923,6 +1419,7 @@
       border-radius: 12px;
       overflow: hidden;
     }
+
     .ig-sim-post-bar {
       display: flex;
       align-items: center;
@@ -931,6 +1428,7 @@
       font-size: 0.76rem;
       font-weight: 700;
     }
+
     .ig-sim-avatar {
       width: 24px;
       height: 24px;
@@ -944,7 +1442,12 @@
       font-weight: 700;
       flex-shrink: 0;
     }
-    .ig-sim-post-art { height: 128px; font-size: 0.84rem; }
+
+    .ig-sim-post-art {
+      height: 128px;
+      font-size: 0.84rem;
+    }
+
     .ig-sim-post-cap {
       padding: 8px 10px;
       font-size: 0.74rem;
@@ -956,7 +1459,12 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .ig-sim-comment-box { display: flex; gap: 6px; }
+
+    .ig-sim-comment-box {
+      display: flex;
+      gap: 6px;
+    }
+
     .ig-sim-comment-box input {
       flex: 1;
       padding: 7px 10px;
@@ -966,6 +1474,7 @@
       font-family: inherit;
       outline: none;
     }
+
     .ig-sim-comment-box button {
       border: none;
       background: var(--primary);
@@ -976,12 +1485,40 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .ig-sim-thread { display: flex; flex-direction: column; gap: 8px; }
-    .ig-sim-cmt { font-size: 0.77rem; line-height: 1.4; }
-    .ig-sim-cmt.reply { margin-left: 20px; padding-left: 10px; border-left: 2px solid var(--border); }
-    .ig-sim-match { font-size: 0.72rem; padding: 6px 9px; border-radius: 8px; font-weight: 600; }
-    .ig-sim-match.yes { background: var(--teal-pale); color: #0E6E75; }
-    .ig-sim-match.no { background: #FBEEEE; color: #8C3A35; }
+
+    .ig-sim-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ig-sim-cmt {
+      font-size: 0.77rem;
+      line-height: 1.4;
+    }
+
+    .ig-sim-cmt.reply {
+      margin-left: 20px;
+      padding-left: 10px;
+      border-left: 2px solid var(--border);
+    }
+
+    .ig-sim-match {
+      font-size: 0.72rem;
+      padding: 6px 9px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .ig-sim-match.yes {
+      background: var(--teal-pale);
+      color: #0E6E75;
+    }
+
+    .ig-sim-match.no {
+      background: #FBEEEE;
+      color: #8C3A35;
+    }
 
     .ig-sim-user-state {
       display: flex;
@@ -994,6 +1531,7 @@
       padding: 7px 10px;
       font-size: 0.73rem;
     }
+
     .ig-sim-pill-btn {
       border: 1px solid var(--border);
       background: #fff;
@@ -1004,10 +1542,25 @@
       cursor: pointer;
       color: var(--text);
     }
-    .ig-sim-pill-btn.following { background: var(--teal-pale); border-color: #9DD8D5; color: #0E6E75; }
-    .ig-sim-pill-btn.not-following { background: #FDE7F1; border-color: #F0B6D0; color: var(--primary-dark); }
 
-    .ig-dm-stream { display: flex; flex-direction: column; gap: 8px; }
+    .ig-sim-pill-btn.following {
+      background: var(--teal-pale);
+      border-color: #9DD8D5;
+      color: #0E6E75;
+    }
+
+    .ig-sim-pill-btn.not-following {
+      background: #FDE7F1;
+      border-color: #F0B6D0;
+      color: var(--primary-dark);
+    }
+
+    .ig-dm-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     .ig-dm-bubble {
       max-width: 88%;
       padding: 9px 11px;
@@ -1017,8 +1570,21 @@
       white-space: pre-wrap;
       word-break: break-word;
     }
-    .ig-dm-bubble.bot { align-self: flex-start; background: #F1F1F3; color: #1F1F1F; border-bottom-left-radius: 4px; }
-    .ig-dm-bubble.user { align-self: flex-end; background: linear-gradient(135deg, #833AB4, #D63381); color: #fff; border-bottom-right-radius: 4px; }
+
+    .ig-dm-bubble.bot {
+      align-self: flex-start;
+      background: #F1F1F3;
+      color: #1F1F1F;
+      border-bottom-left-radius: 4px;
+    }
+
+    .ig-dm-bubble.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #833AB4, #D63381);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
     .ig-dm-card {
       align-self: flex-start;
       width: 90%;
@@ -1027,7 +1593,15 @@
       border-radius: 14px;
       overflow: hidden;
     }
-    .ig-dm-card-text { padding: 10px 11px; font-size: 0.77rem; line-height: 1.42; white-space: pre-wrap; word-break: break-word; }
+
+    .ig-dm-card-text {
+      padding: 10px 11px;
+      font-size: 0.77rem;
+      line-height: 1.42;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
     .ig-dm-card-btn {
       display: block;
       width: 100%;
@@ -1043,8 +1617,17 @@
       text-align: center;
       text-decoration: none;
     }
-    .ig-dm-card-btn:hover { background: #F7FBFF; }
-    .ig-dm-note { font-size: 0.7rem; color: #8A7480; text-align: center; padding: 2px 6px; }
+
+    .ig-dm-card-btn:hover {
+      background: #F7FBFF;
+    }
+
+    .ig-dm-note {
+      font-size: 0.7rem;
+      color: #8A7480;
+      text-align: center;
+      padding: 2px 6px;
+    }
 
     /* ─── Modal selector de publicaciones ─── */
     .ig-modal-backdrop {
@@ -1057,6 +1640,7 @@
       padding: 20px;
       z-index: 999;
     }
+
     .ig-modal {
       width: 100%;
       max-width: 820px;
@@ -1068,6 +1652,7 @@
       overflow: hidden;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
     }
+
     .ig-modal-head {
       padding: 18px 22px;
       border-bottom: 1px solid var(--border);
@@ -1076,13 +1661,25 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .ig-modal-head h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.45rem; color: var(--primary); }
-    .ig-modal-body { padding: 18px 22px; overflow-y: auto; }
+
+    .ig-modal-head h3 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.45rem;
+      color: var(--primary);
+    }
+
+    .ig-modal-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+    }
+
     .ig-posts-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 14px;
     }
+
     .ig-post-card {
       border: 2px solid var(--border);
       border-radius: 14px;
@@ -1095,10 +1692,31 @@
       display: flex;
       flex-direction: column;
     }
-    .ig-post-card:hover { border-color: var(--teal); transform: translateY(-2px); }
-    .ig-post-card.selected { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(214, 51, 129, 0.16); }
-    .ig-post-art { height: 140px; font-size: 0.85rem; }
-    .ig-post-meta { padding: 11px 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+
+    .ig-post-card:hover {
+      border-color: var(--teal);
+      transform: translateY(-2px);
+    }
+
+    .ig-post-card.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(214, 51, 129, 0.16);
+    }
+
+    .ig-post-art {
+      height: 140px;
+      font-size: 0.85rem;
+    }
+
+    .ig-post-meta {
+      padding: 11px 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
     .ig-post-cap {
       font-size: 0.8rem;
       color: var(--text);
@@ -1108,862 +1726,1125 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .ig-post-date { font-size: 0.72rem; color: var(--text-muted); }
+
+    .ig-post-date {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
 
     @media (max-width: 1080px) {
-      .ig-editor-layout { grid-template-columns: 1fr; }
-      .ig-preview-sticky { position: static; max-width: 380px; margin: 0 auto; }
+      .ig-editor-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .ig-preview-sticky {
+        position: static;
+        max-width: 380px;
+        margin: 0 auto;
+      }
     }
+
     @media (max-width: 720px) {
-      .ig-stats { grid-template-columns: repeat(2, 1fr); }
-      .ig-item { grid-template-columns: 68px 1fr; }
-      .ig-item-right { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; width: 100%; }
-      .ig-row-2 { grid-template-columns: 1fr; }
-      .ig-link-row { grid-template-columns: 1fr; }
+      .ig-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ig-item {
+        grid-template-columns: 68px 1fr;
+      }
+
+      .ig-item-right {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      .ig-row-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .ig-row-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .ig-link-row {
+        grid-template-columns: 1fr;
+      }
     }
+
     /* ═══════════════════════════════════════════════════════════════════════
        FIN CSS TRASPASABLE A admin.html
        ═══════════════════════════════════════════════════════════════════════ */
   </style>
 </head>
+
 <body>
 
-<div class="standalone-shell">
-  <aside class="standalone-side">
-    <div class="standalone-deco d1"></div>
-    <div class="standalone-deco d2"></div>
+  <div class="standalone-shell">
+    <aside class="standalone-side">
+      <div class="standalone-deco d1"></div>
+      <div class="standalone-deco d2"></div>
 
-    <div>
-      <div class="standalone-logo">
-        <img src="logo-casagaviota.png" alt="Casa Gaviota" onerror="this.style.display='none'">
+      <div>
+        <div class="standalone-logo">
+          <img src="logo-casagaviota.png" alt="Casa Gaviota" onerror="this.style.display='none'">
+        </div>
+        <div class="standalone-eyebrow">Módulo separado · Instagram</div>
+        <h1>Dinámicas de<br>Instagram</h1>
+        <p>Consulta tus publicaciones reales de Instagram y decide en cuáles activar respuestas automáticas por
+          comentario.</p>
+
+        <div id="standaloneUserChip" class="standalone-user ig-hidden"></div>
+
+        <nav class="standalone-nav">
+          <button type="button" class="standalone-nav-item active" id="navPublicaciones"
+            onclick="IG_DINAMICAS.irAPublicaciones()">
+            <span>📸</span> Publicaciones de IG
+          </button>
+          <button type="button" class="standalone-nav-item" id="navListado" onclick="IG_DINAMICAS.irAListado()">
+            <span>⚡</span> Dinámicas configuradas
+          </button>
+          <button type="button" class="standalone-nav-item" id="navNueva" onclick="IG_DINAMICAS.abrirFormulario()">
+            <span>➕</span> Crear nueva dinámica
+          </button>
+          <a class="standalone-nav-item" href="admin.html">
+            <span>⬅️</span> Volver al panel principal
+          </a>
+          <button type="button" class="standalone-nav-item ig-hidden" id="navCerrarSesion"
+            onclick="IG_DINAMICAS.cerrarSesion()">
+            <span>🚪</span> Cerrar sesión
+          </button>
+        </nav>
       </div>
-      <div class="standalone-eyebrow">Módulo separado · Instagram</div>
-      <h1>Dinámicas de<br>Instagram</h1>
-      <p>Consulta tus publicaciones reales de Instagram y decide en cuáles activar respuestas automáticas por comentario.</p>
+    </aside>
 
-      <div id="standaloneUserChip" class="standalone-user ig-hidden"></div>
+    <main class="standalone-main">
+      <div class="standalone-card">
 
-      <nav class="standalone-nav">
-        <button type="button" class="standalone-nav-item active" id="navPublicaciones" onclick="IG_DINAMICAS.irAPublicaciones()">
-          <span>📸</span> Publicaciones de IG
-        </button>
-        <button type="button" class="standalone-nav-item" id="navListado" onclick="IG_DINAMICAS.irAListado()">
-          <span>⚡</span> Dinámicas configuradas
-        </button>
-        <button type="button" class="standalone-nav-item" id="navNueva" onclick="IG_DINAMICAS.abrirFormulario()">
-          <span>➕</span> Crear nueva dinámica
-        </button>
-        <a class="standalone-nav-item" href="admin.html">
-          <span>⬅️</span> Volver al panel principal
-        </a>
-        <button type="button" class="standalone-nav-item ig-hidden" id="navCerrarSesion" onclick="IG_DINAMICAS.cerrarSesion()">
-          <span>🚪</span> Cerrar sesión
-        </button>
-      </nav>
-    </div>
-
-    <div class="standalone-foot">
-      <strong>Estado actual</strong>
-      Publicaciones en vivo desde Instagram y dinámicas guardadas en la base de datos (MongoDB). Siguiente paso: conectar webhook de comentarios.
-    </div>
-  </aside>
-
-  <main class="standalone-main">
-    <div class="standalone-card">
-
-      <!-- ═══════════════════════════════════════════════════════════════════
+        <!-- ═══════════════════════════════════════════════════════════════════
            INICIO HTML TRASPASABLE A admin.html
            ═══════════════════════════════════════════════════════════════════ -->
-      <section id="igDinamicasCard" class="ig-module">
+        <section id="igDinamicasCard" class="ig-module">
 
-        <div id="igAlert" class="ig-alert"></div>
+          <div id="igAlert" class="ig-alert"></div>
 
-        <!-- ─── ACCESO AL PANEL (solo aparece si abren esta página sin sesión activa) ─── -->
-        <div id="igVistaLogin" class="ig-hidden">
-          <div class="ig-login-box">
-            <div class="ig-kicker">Conexión segura</div>
-            <h3>Inicia sesión para cargar Instagram</h3>
-            <p id="igLoginAyuda">Usa el mismo acceso del panel interno (si entraste primero por <code>admin.html</code> en esta pestaña, se conecta automático).</p>
-            <div id="igLoginErr" class="ig-alert err"></div>
-            <form onsubmit="IG_DINAMICAS.iniciarSesion(event)">
-              <div class="ig-field" id="igLoginCorreoWrap">
-                <label for="igLoginCorreo">Correo</label>
-                <input type="text" id="igLoginCorreo" autocomplete="username" placeholder="tucorreo@casagaviota.org.mx">
-              </div>
-              <div class="ig-field">
-                <label for="igLoginPass" id="igLoginPassLabel">Contraseña</label>
-                <input type="password" id="igLoginPass" required autocomplete="current-password" placeholder="Tu contraseña">
-              </div>
-              <button type="submit" id="igLoginBtn" class="ig-btn primary" style="width:100%; margin-top:6px;">Entrar y cargar publicaciones</button>
-            </form>
-            <div class="ig-login-alt">
-              <button type="button" id="igToggleEmergenciaBtn" onclick="IG_DINAMICAS.toggleEmergencia()">Acceso de emergencia</button>
-              <button type="button" onclick="IG_DINAMICAS.entrarModoDemo()">Ver con datos de ejemplo</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- ─── CONTENEDOR PRINCIPAL (una vez conectado o en modo demo) ─── -->
-        <div id="igAppWrap" class="ig-hidden">
-          <!-- Barra de estado de conexión con Instagram -->
-          <div id="igConnBar" class="ig-conn-bar"></div>
-
-          <!-- ─── VISTA 1: PUBLICACIONES REALES DE INSTAGRAM ─── -->
-          <div id="igVistaPublicaciones">
-            <div class="ig-head">
-              <div>
-                <div class="ig-kicker">Instagram · Cuenta conectada</div>
-                <h2>Publicaciones de Instagram</h2>
-                <p>Revisa tus publicaciones y Reels recientes, identifica cuáles tienen dinámica activa y actívala o edítala con un clic.</p>
-              </div>
-              <div class="ig-head-actions">
-                <button type="button" class="ig-btn secondary" id="igBtnRefrescarFeed" onclick="IG_DINAMICAS.cargarPostsReales({ refresh: true })">
-                  ↻ Actualizar desde IG
-                </button>
-                <button type="button" class="ig-btn primary" onclick="IG_DINAMICAS.abrirFormulario()">
-                  + Dinámica global / nueva
-                </button>
-              </div>
-            </div>
-
-            <div class="ig-toolbar">
-              <div class="ig-tabs" role="tablist">
-                <button type="button" class="ig-tab active" data-feed-filtro="todas" onclick="IG_DINAMICAS.filtrarFeed('todas', this)">Todas</button>
-                <button type="button" class="ig-tab" data-feed-filtro="con" onclick="IG_DINAMICAS.filtrarFeed('con', this)">Con dinámica</button>
-                <button type="button" class="ig-tab" data-feed-filtro="sin" onclick="IG_DINAMICAS.filtrarFeed('sin', this)">Sin dinámica</button>
-              </div>
-              <input type="text" id="igFeedBusqueda" class="ig-search" placeholder="Buscar por descripción o palabra clave..." oninput="IG_DINAMICAS.renderFeed()">
-            </div>
-
-            <div id="igFeedLoading" class="ig-skeleton-grid ig-hidden">
-              <div class="ig-skeleton"></div>
-              <div class="ig-skeleton"></div>
-              <div class="ig-skeleton"></div>
-              <div class="ig-skeleton"></div>
-            </div>
-
-            <div id="igFeedGrid" class="ig-feed-grid"></div>
-
-            <div id="igFeedMoreWrap" class="ig-load-more ig-hidden">
-              <button type="button" class="ig-btn secondary" id="igFeedMoreBtn" onclick="IG_DINAMICAS.cargarMasPosts()">
-                Cargar más publicaciones de Instagram
-              </button>
-            </div>
-          </div>
-
-          <!-- ─── VISTA 2: LISTADO DE DINÁMICAS CONFIGURADAS ─── -->
-          <div id="igVistaLista" class="ig-hidden">
-            <div class="ig-head">
-              <div>
-                <div class="ig-kicker">Comentarios a DM</div>
-                <h2>Dinámicas configuradas</h2>
-                <p>Administra todas tus dinámicas activas y pausadas guardadas en la base de datos compartida por el equipo.</p>
-              </div>
-              <div class="ig-head-actions">
-                <button type="button" class="ig-btn secondary" onclick="IG_DINAMICAS.irAPublicaciones()">📸 Ver publicaciones</button>
-                <button type="button" class="ig-btn primary" onclick="IG_DINAMICAS.abrirFormulario()">+ Nueva dinámica</button>
-              </div>
-            </div>
-
-            <div class="ig-stats" id="igStats"></div>
-
-            <div class="ig-toolbar">
-              <div class="ig-tabs" role="tablist">
-                <button type="button" class="ig-tab active" data-filtro="todas" onclick="IG_DINAMICAS.filtrar('todas', this)">Todas</button>
-                <button type="button" class="ig-tab" data-filtro="activas" onclick="IG_DINAMICAS.filtrar('activas', this)">Activas</button>
-                <button type="button" class="ig-tab" data-filtro="pausadas" onclick="IG_DINAMICAS.filtrar('pausadas', this)">Pausadas</button>
-              </div>
-              <input type="text" id="igBusqueda" class="ig-search" placeholder="Buscar por nombre o palabra clave..." oninput="IG_DINAMICAS.renderLista()">
-            </div>
-
-            <div id="igLista" class="ig-list"></div>
-          </div>
-
-          <!-- ─── VISTA 3: EDITOR + SIMULADOR EN VIVO ─── -->
-          <div id="igVistaEditor" class="ig-hidden">
-            <div class="ig-head">
-              <div>
-                <div class="ig-kicker" id="igEditorKicker">Nueva dinámica</div>
-                <h2 id="igEditorTitulo">Configurar dinámica</h2>
-                <p>Lo que escribas se refleja al instante en la vista previa interactiva de la derecha.</p>
-              </div>
-              <div class="ig-head-actions">
-                <button type="button" class="ig-btn secondary" onclick="IG_DINAMICAS.volverDesdeEditor()">← Volver</button>
-              </div>
-            </div>
-
-            <div class="ig-editor-layout">
-              <form id="igForm" onsubmit="IG_DINAMICAS.guardarFormulario(event)">
-                <input type="hidden" id="igId">
-
-                <div class="ig-section">
-                  <div class="ig-section-head">
-                    <div class="ig-section-title"><span class="ig-step-num">1</span> Publicación de Instagram</div>
-                    <button type="button" class="ig-btn secondary sm" onclick="IG_DINAMICAS.abrirSelectorPosts()">
-                      Cambiar publicación
-                    </button>
-                  </div>
-                  <p class="ig-help">Selecciona cualquiera de tus publicaciones recientes de Instagram o elige aplicar a cualquier publicación.</p>
-                  <div id="igPostSeleccionadoBox"></div>
+          <!-- ─── ACCESO AL PANEL (solo aparece si abren esta página sin sesión activa) ─── -->
+          <div id="igVistaLogin" class="ig-hidden">
+            <div class="ig-login-box">
+              <div class="ig-kicker">Conexión segura</div>
+              <h3>Inicia sesión para cargar Instagram</h3>
+              <p id="igLoginAyuda">Usa el mismo acceso del panel interno (si entraste primero por
+                <code>admin.html</code> en esta pestaña, se conecta automático).</p>
+              <div id="igLoginErr" class="ig-alert err"></div>
+              <form onsubmit="IG_DINAMICAS.iniciarSesion(event)">
+                <div class="ig-field" id="igLoginCorreoWrap">
+                  <label for="igLoginCorreo">Correo</label>
+                  <input type="text" id="igLoginCorreo" autocomplete="username"
+                    placeholder="tucorreo@casagaviota.org.mx">
                 </div>
-
-                <div class="ig-section">
-                  <div class="ig-section-head">
-                    <div class="ig-section-title"><span class="ig-step-num">2</span> Datos generales</div>
-                    <label class="ig-switch-wrap">
-                      <span class="ig-switch">
-                        <input type="checkbox" id="igActiva" checked onchange="IG_DINAMICAS.actualizarPreview()">
-                        <span class="ig-slider"></span>
-                      </span>
-                      <span id="igActivaLabel">Dinámica activa</span>
-                    </label>
-                  </div>
-                  <div class="ig-row-2">
-                    <div class="ig-field">
-                      <label for="igNombre">Nombre interno de la dinámica *</label>
-                      <input type="text" id="igNombre" required placeholder="Ej. Convocatoria Taller de Lectura" oninput="IG_DINAMICAS.actualizarPreview()">
-                    </div>
-                    <div class="ig-field">
-                      <label for="igExpira">Pausar automáticamente el (opcional)</label>
-                      <input type="date" id="igExpira">
-                    </div>
-                  </div>
+                <div class="ig-field">
+                  <label for="igLoginPass" id="igLoginPassLabel">Contraseña</label>
+                  <input type="password" id="igLoginPass" required autocomplete="current-password"
+                    placeholder="Tu contraseña">
                 </div>
-
-                <div class="ig-section">
-                  <div class="ig-section-head">
-                    <div class="ig-section-title"><span class="ig-step-num">3</span> Palabra clave en comentarios</div>
-                  </div>
-                  <div class="ig-row-2">
-                    <div class="ig-field">
-                      <label for="igModo">Cuándo activar</label>
-                      <select id="igModo" onchange="IG_DINAMICAS.alCambiarModo()">
-                        <option value="contiene">Si el comentario contiene la palabra</option>
-                        <option value="exacta">Solo si comenta la palabra exacta</option>
-                        <option value="cualquiera">Con cualquier comentario</option>
-                      </select>
-                    </div>
-                    <div class="ig-field" id="igPalabrasWrap">
-                      <label for="igPalabras">Palabra(s) clave (separadas por coma) *</label>
-                      <input type="text" id="igPalabras" placeholder="Ej. gaviota, info, taller" oninput="IG_DINAMICAS.actualizarChipsPalabras()">
-                    </div>
-                  </div>
-                  <div id="igPalabrasChips" class="ig-chips" style="margin-top:8px; margin-bottom:0"></div>
-                </div>
-
-                <div class="ig-section">
-                  <div class="ig-section-head">
-                    <div class="ig-section-title"><span class="ig-step-num">4</span> Respuestas públicas al comentario</div>
-                  </div>
-                  <p class="ig-help">Agrega varias variantes para que el bot las rote al azar y evitar bloqueos anti-spam de Instagram.</p>
-                  <div id="igRespuestasList" class="ig-dyn-list"></div>
-                  <button type="button" class="ig-add-dashed" onclick="IG_DINAMICAS.agregarRespuesta('')">+ Agregar otra variante de respuesta</button>
-                </div>
-
-                <div class="ig-section">
-                  <div class="ig-section-head">
-                    <div class="ig-section-title"><span class="ig-step-num">5</span> Verificación de seguidor (Follow-gate)</div>
-                    <label class="ig-switch-wrap">
-                      <span class="ig-switch">
-                        <input type="checkbox" id="igPedirSeguir" checked onchange="IG_DINAMICAS.toggleFollowGate()">
-                        <span class="ig-slider"></span>
-                      </span>
-                      <span>Exigir que nos siga</span>
-                    </label>
-                  </div>
-                  <p class="ig-help">Por reglas de Meta, primero se envía un DM con un botón; al tocarlo se verifica si sigue la cuenta.</p>
-
-                  <div id="igFollowFields" class="ig-follow-box">
-                    <div class="ig-field">
-                      <label for="igMsgInicial">Mensaje inicial por DM (antes de verificar)</label>
-                      <textarea id="igMsgInicial" oninput="IG_DINAMICAS.actualizarPreview()"></textarea>
-                    </div>
-                    <div class="ig-field">
-                      <label for="igBtnInicial">Texto del botón inicial (máx. 20 caracteres)</label>
-                      <input type="text" id="igBtnInicial" maxlength="20" oninput="IG_DINAMICAS.actualizarPreview()">
-                    </div>
-                    <div class="ig-field">
-                      <label for="igMsgNoSigue">Mensaje si todavía NO nos sigue</label>
-                      <textarea id="igMsgNoSigue" oninput="IG_DINAMICAS.actualizarPreview()"></textarea>
-                    </div>
-                    <div class="ig-field">
-                      <label for="igBtnReintentar">Texto del botón para volver a verificar (máx. 20 caracteres)</label>
-                      <input type="text" id="igBtnReintentar" maxlength="20" oninput="IG_DINAMICAS.actualizarPreview()">
-                    </div>
-                  </div>
-                </div>
-
-                <div class="ig-section">
-                  <div class="ig-section-head">
-                    <div class="ig-section-title"><span class="ig-step-num">6</span> Mensaje y enlaces a enviar por DM</div>
-                  </div>
-                  <div class="ig-field">
-                    <label for="igMsgEntrega">Mensaje final *</label>
-                    <textarea id="igMsgEntrega" required maxlength="1000" oninput="IG_DINAMICAS.actualizarPreview()"></textarea>
-                    <div class="ig-char-count" id="igCharCount">0 / 1000 caracteres</div>
-                  </div>
-
-                  <div class="ig-field">
-                    <label>Botones con enlace (opcional, máx. 3 por tarjeta en Instagram)</label>
-                    <div id="igEnlacesList" class="ig-dyn-list"></div>
-                    <button type="button" class="ig-add-dashed" onclick="IG_DINAMICAS.agregarEnlace('', '')">+ Agregar botón con enlace</button>
-                  </div>
-                </div>
-
-                <div class="ig-form-actions">
-                  <button type="submit" id="igGuardarBtn" class="ig-btn primary">Guardar dinámica</button>
-                  <button type="button" class="ig-btn secondary" onclick="IG_DINAMICAS.volverDesdeEditor()">Cancelar</button>
-                </div>
+                <button type="submit" id="igLoginBtn" class="ig-btn primary" style="width:100%; margin-top:6px;">Entrar
+                  y cargar publicaciones</button>
               </form>
+              <div class="ig-login-alt">
+                <button type="button" id="igToggleEmergenciaBtn" onclick="IG_DINAMICAS.toggleEmergencia()">Acceso de
+                  emergencia</button>
+                <button type="button" onclick="IG_DINAMICAS.entrarModoDemo()">Ver con datos de ejemplo</button>
+              </div>
+            </div>
+          </div>
 
-              <aside class="ig-preview-sticky">
-                <div class="ig-phone">
-                  <div class="ig-phone-screen">
-                    <div class="ig-phone-top">
-                      <span id="igSimHandleTop">@casagaviotaac</span>
-                      <span style="color:#8A7480; font-weight:500;">Vista previa</span>
+          <!-- ─── CONTENEDOR PRINCIPAL (una vez conectado o en modo demo) ─── -->
+          <div id="igAppWrap" class="ig-hidden">
+            <!-- Barra de estado de conexión con Instagram -->
+            <div id="igConnBar" class="ig-conn-bar"></div>
+
+            <!-- ─── VISTA 1: PUBLICACIONES REALES DE INSTAGRAM ─── -->
+            <div id="igVistaPublicaciones">
+              <div class="ig-head">
+                <div>
+                  <div class="ig-kicker">Instagram · Cuenta conectada</div>
+                  <h2>Publicaciones de Instagram</h2>
+                  <p>Revisa tus publicaciones y Reels recientes, identifica cuáles tienen dinámica activa y actívala o
+                    edítala con un clic.</p>
+                </div>
+                <div class="ig-head-actions">
+                  <button type="button" class="ig-btn secondary" id="igBtnRefrescarFeed"
+                    onclick="IG_DINAMICAS.cargarPostsReales({ refresh: true })">
+                    ↻ Actualizar desde IG
+                  </button>
+                  <button type="button" class="ig-btn primary" onclick="IG_DINAMICAS.abrirFormulario()">
+                    + Dinámica global / nueva
+                  </button>
+                </div>
+              </div>
+
+              <div class="ig-toolbar">
+                <div class="ig-tabs" role="tablist">
+                  <button type="button" class="ig-tab active" data-feed-filtro="todas"
+                    onclick="IG_DINAMICAS.filtrarFeed('todas', this)">Todas</button>
+                  <button type="button" class="ig-tab" data-feed-filtro="con"
+                    onclick="IG_DINAMICAS.filtrarFeed('con', this)">Con dinámica</button>
+                  <button type="button" class="ig-tab" data-feed-filtro="sin"
+                    onclick="IG_DINAMICAS.filtrarFeed('sin', this)">Sin dinámica</button>
+                </div>
+                <input type="text" id="igFeedBusqueda" class="ig-search"
+                  placeholder="Buscar por descripción o palabra clave..." oninput="IG_DINAMICAS.renderFeed()">
+              </div>
+
+              <div id="igFeedLoading" class="ig-skeleton-grid ig-hidden">
+                <div class="ig-skeleton"></div>
+                <div class="ig-skeleton"></div>
+                <div class="ig-skeleton"></div>
+                <div class="ig-skeleton"></div>
+              </div>
+
+              <div id="igFeedGrid" class="ig-feed-grid"></div>
+
+              <div id="igFeedMoreWrap" class="ig-load-more ig-hidden">
+                <button type="button" class="ig-btn secondary" id="igFeedMoreBtn"
+                  onclick="IG_DINAMICAS.cargarMasPosts()">
+                  Cargar más publicaciones de Instagram
+                </button>
+              </div>
+            </div>
+
+            <!-- ─── VISTA 2: LISTADO DE DINÁMICAS CONFIGURADAS ─── -->
+            <div id="igVistaLista" class="ig-hidden">
+              <div class="ig-head">
+                <div>
+                  <div class="ig-kicker">Comentarios a DM</div>
+                  <h2>Dinámicas configuradas</h2>
+                  <p>Administra todas tus dinámicas activas y pausadas guardadas en la base de datos compartida por el
+                    equipo.</p>
+                </div>
+                <div class="ig-head-actions">
+                  <button type="button" class="ig-btn secondary" onclick="IG_DINAMICAS.irAPublicaciones()">📸 Ver
+                    publicaciones</button>
+                  <button type="button" class="ig-btn primary" onclick="IG_DINAMICAS.abrirFormulario()">+ Nueva
+                    dinámica</button>
+                </div>
+              </div>
+
+              <div class="ig-stats" id="igStats"></div>
+
+              <div class="ig-toolbar">
+                <div class="ig-tabs" role="tablist">
+                  <button type="button" class="ig-tab active" data-filtro="todas"
+                    onclick="IG_DINAMICAS.filtrar('todas', this)">Todas</button>
+                  <button type="button" class="ig-tab" data-filtro="activas"
+                    onclick="IG_DINAMICAS.filtrar('activas', this)">Activas</button>
+                  <button type="button" class="ig-tab" data-filtro="pausadas"
+                    onclick="IG_DINAMICAS.filtrar('pausadas', this)">Pausadas</button>
+                </div>
+                <input type="text" id="igBusqueda" class="ig-search" placeholder="Buscar por nombre o palabra clave..."
+                  oninput="IG_DINAMICAS.renderLista()">
+              </div>
+
+              <div id="igLista" class="ig-list"></div>
+            </div>
+
+            <!-- ─── VISTA 3: EDITOR + SIMULADOR EN VIVO ─── -->
+            <div id="igVistaEditor" class="ig-hidden">
+              <div class="ig-head">
+                <div>
+                  <div class="ig-kicker" id="igEditorKicker">Nueva dinámica</div>
+                  <h2 id="igEditorTitulo">Configurar dinámica</h2>
+                  <p>Lo que escribas se refleja al instante en la vista previa interactiva de la derecha.</p>
+                </div>
+                <div class="ig-head-actions">
+                  <button type="button" class="ig-btn secondary" onclick="IG_DINAMICAS.volverDesdeEditor()">←
+                    Volver</button>
+                </div>
+              </div>
+
+              <div class="ig-editor-layout">
+                <form id="igForm" onsubmit="IG_DINAMICAS.guardarFormulario(event)">
+                  <input type="hidden" id="igId">
+
+                  <div class="ig-section">
+                    <div class="ig-section-head">
+                      <div class="ig-section-title"><span class="ig-step-num">1</span> Publicación de Instagram</div>
+                      <button type="button" class="ig-btn secondary sm" onclick="IG_DINAMICAS.abrirSelectorPosts()">
+                        Cambiar publicación
+                      </button>
                     </div>
+                    <p class="ig-help">Selecciona cualquiera de tus publicaciones recientes de Instagram o elige aplicar
+                      a cualquier publicación.</p>
+                    <div id="igPostSeleccionadoBox"></div>
+                  </div>
 
-                    <div class="ig-phone-tabs">
-                      <button type="button" class="ig-phone-tab active" id="igPrevTabCmt" onclick="IG_DINAMICAS.cambiarTabPreview('comentario')">1. Comentario</button>
-                      <button type="button" class="ig-phone-tab" id="igPrevTabDm" onclick="IG_DINAMICAS.cambiarTabPreview('dm')">2. Flujo DM</button>
+                  <div class="ig-section">
+                    <div class="ig-section-head">
+                      <div class="ig-section-title">
+                        <span class="ig-step-num">2</span> Datos generales y pausa automática
+                        <button type="button" class="ig-info-btn" title="Cómo funciona la pausa automática"
+                          onclick="IG_DINAMICAS.toggleInfo('igInfoPaso2', this)">i</button>
+                      </div>
+                      <label class="ig-switch-wrap">
+                        <span class="ig-switch">
+                          <input type="checkbox" id="igActiva" checked onchange="IG_DINAMICAS.actualizarPreview()">
+                          <span class="ig-slider"></span>
+                        </span>
+                        <span id="igActivaLabel">Dinámica activa</span>
+                      </label>
                     </div>
-
-                    <div class="ig-phone-body" id="igPrevComentario">
-                      <div class="ig-sim-post">
-                        <div class="ig-sim-post-bar">
-                          <span class="ig-sim-avatar">CG</span>
-                          <span id="igSimHandlePost">casagaviotaac</span>
-                        </div>
-                        <div class="ig-media-box ig-sim-post-art" id="igSimPostArt"></div>
-                        <div class="ig-sim-post-cap" id="igSimPostCap"></div>
-                      </div>
-
-                      <div class="ig-sim-comment-box">
-                        <input type="text" id="igSimCommentInput" placeholder="Prueba comentar aquí..." value="Gaviota!!">
-                        <button type="button" onclick="IG_DINAMICAS.simularComentario()">Probar</button>
-                      </div>
-
-                      <div id="igSimMatchBadge"></div>
-                      <div class="ig-sim-thread" id="igSimThread"></div>
+                    <div id="igInfoPaso2" class="ig-info-box ig-hidden">
+                      <strong>¿Cómo funciona la fecha y hora de pausa?</strong>
+                      <ul>
+                        <li>Se toma siempre la <strong>hora del centro de México (CDMX)</strong>.</li>
+                        <li>Si eliges <strong>fecha y hora</strong>, a partir de ese minuto el bot deja de responder
+                          comentarios de esta dinámica automáticamente.</li>
+                        <li>Si eliges solo <strong>fecha sin hora</strong>, se pausará al terminar ese día
+                          (<strong>23:59</strong>).</li>
+                        <li>Si dejas ambos campos vacíos, la dinámica sigue activa hasta que la pauses manualmente.</li>
+                      </ul>
                     </div>
-
-                    <div class="ig-phone-body ig-hidden" id="igPrevDm">
-                      <div class="ig-sim-user-state">
-                        <span>Simular persona:</span>
-                        <button type="button" id="igSimFollowToggle" class="ig-sim-pill-btn not-following" onclick="IG_DINAMICAS.alternarSimSeguidor()">
-                          No nos sigue
-                        </button>
+                    <div class="ig-row-3">
+                      <div class="ig-field">
+                        <label for="igNombre">Nombre interno de la dinámica *</label>
+                        <input type="text" id="igNombre" required placeholder="Ej. Convocatoria Taller de Lectura"
+                          oninput="IG_DINAMICAS.actualizarPreview()">
                       </div>
-                      <div class="ig-dm-stream" id="igDmStream"></div>
-                      <div style="margin-top:auto; padding-top:8px; text-align:center;">
-                        <button type="button" class="ig-btn ghost sm" onclick="IG_DINAMICAS.reiniciarSimDM()">↺ Reiniciar conversación DM</button>
+                      <div class="ig-field">
+                        <label for="igExpira">Fecha de pausa (opcional)</label>
+                        <input type="date" id="igExpira" onchange="IG_DINAMICAS.alCambiarFechaExpira()">
+                      </div>
+                      <div class="ig-field">
+                        <label for="igExpiraHora">Hora CDMX (opcional)</label>
+                        <input type="time" id="igExpiraHora">
                       </div>
                     </div>
                   </div>
+
+                  <div class="ig-section">
+                    <div class="ig-section-head">
+                      <div class="ig-section-title"><span class="ig-step-num">3</span> Palabra clave en comentarios
+                      </div>
+                    </div>
+                    <div class="ig-row-2">
+                      <div class="ig-field">
+                        <label for="igModo">Cuándo activar</label>
+                        <select id="igModo" onchange="IG_DINAMICAS.alCambiarModo()">
+                          <option value="contiene">Si el comentario contiene la palabra</option>
+                          <option value="exacta">Solo si comenta la palabra exacta</option>
+                          <option value="cualquiera">Con cualquier comentario</option>
+                        </select>
+                      </div>
+                      <div class="ig-field" id="igPalabrasWrap">
+                        <label for="igPalabras">Palabra(s) clave (separadas por coma) *</label>
+                        <input type="text" id="igPalabras" placeholder="Ej. gaviota, info, taller"
+                          oninput="IG_DINAMICAS.actualizarChipsPalabras()">
+                      </div>
+                    </div>
+                    <div id="igPalabrasChips" class="ig-chips" style="margin-top:8px; margin-bottom:0"></div>
+                  </div>
+
+                  <div class="ig-section">
+                    <div class="ig-section-head">
+                      <div class="ig-section-title"><span class="ig-step-num">4</span> Respuestas públicas al comentario
+                      </div>
+                    </div>
+                    <p class="ig-help">Agrega varias variantes para que el bot las rote al azar y evitar bloqueos
+                      anti-spam de Instagram.</p>
+                    <div id="igRespuestasList" class="ig-dyn-list"></div>
+                    <button type="button" class="ig-add-dashed" onclick="IG_DINAMICAS.agregarRespuesta('')">+ Agregar
+                      otra variante de respuesta</button>
+                  </div>
+
+                  <div class="ig-section">
+                    <div class="ig-section-head">
+                      <div class="ig-section-title">
+                        <span class="ig-step-num">5</span> Verificación de seguidor (Follow-gate)
+                        <button type="button" class="ig-info-btn" title="Cómo funciona la verificación de seguidor"
+                          onclick="IG_DINAMICAS.toggleInfo('igInfoPaso5', this)">i</button>
+                      </div>
+                      <label class="ig-switch-wrap">
+                        <span class="ig-switch">
+                          <input type="checkbox" id="igPedirSeguir" checked onchange="IG_DINAMICAS.toggleFollowGate()">
+                          <span class="ig-slider"></span>
+                        </span>
+                        <span>Exigir que nos siga</span>
+                      </label>
+                    </div>
+                    <div id="igInfoPaso5" class="ig-info-box ig-hidden">
+                      <strong>¿Por qué funciona así en Instagram?</strong>
+                      <ul>
+                        <li><strong>Botón inicial:</strong> por privacidad, Meta solo deja revisar si alguien te sigue
+                          después de que toca un botón o responde en el DM.</li>
+                        <li><strong>Botón «Ir al perfil» + «Ya los sigo»:</strong> Instagram no avisa automáticamente
+                          cuando alguien da <em>Seguir</em>. Con estos 2 botones, la persona entra directo a tu perfil y
+                          al volver al chat toca <em>Ya los sigo</em> para recibir al instante sus mensajes.</li>
+                        <li><strong>Cantidad de intentos:</strong> a veces Instagram tarda unos segundos en reflejar un
+                          nuevo seguidor. Puedes dejarlo en <strong>Estricto</strong> (sí o sí debe aparecer como
+                          seguidor) o dar el enlace de cortesía tras 2–5 clics en <em>Ya los sigo</em>.</li>
+                        <li><strong>Mensajes extra (Pasos 7 y 8):</strong> solo se pueden enviar varios DMs seguidos
+                          cuando esta verificación está activada.</li>
+                      </ul>
+                    </div>
+                    <p class="ig-help">Primero se envía un DM con un botón; al tocarlo se verifica si sigue la cuenta.
+                      Si ya nos seguía, recibe directo el Paso 6 (y los Pasos 7 y 8 si aplican).</p>
+
+                    <div id="igFollowFields" class="ig-follow-box">
+                      <div class="ig-field">
+                        <label for="igMsgInicial">Mensaje inicial por DM (antes de verificar)</label>
+                        <textarea id="igMsgInicial" oninput="IG_DINAMICAS.actualizarPreview()"></textarea>
+                      </div>
+                      <div class="ig-row-2">
+                        <div class="ig-field">
+                          <label for="igBtnInicial">Texto del botón inicial (máx. 20 caracteres)</label>
+                          <input type="text" id="igBtnInicial" maxlength="20"
+                            oninput="IG_DINAMICAS.actualizarPreview()">
+                        </div>
+                        <div class="ig-field">
+                          <label for="igMaxReintentos">Comportamiento si no aparece como seguidor</label>
+                          <select id="igMaxReintentos" onchange="IG_DINAMICAS.reiniciarSimDM()">
+                            <option value="0">Estricto (sí o sí debe seguir la cuenta)</option>
+                            <option value="2">Entregar de cortesía tras 2 intentos</option>
+                            <option value="3" selected>Entregar de cortesía tras 3 intentos (recomendado)</option>
+                            <option value="4">Entregar de cortesía tras 4 intentos</option>
+                            <option value="5">Entregar de cortesía tras 5 intentos</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="ig-field">
+                        <label for="igMsgNoSigue">Mensaje si todavía NO nos sigue</label>
+                        <textarea id="igMsgNoSigue" oninput="IG_DINAMICAS.actualizarPreview()"></textarea>
+                      </div>
+                      <div class="ig-row-2">
+                        <div class="ig-field">
+                          <label for="igBtnPerfil">Botón para abrir el perfil (máx. 20 caracteres)</label>
+                          <input type="text" id="igBtnPerfil" maxlength="20" oninput="IG_DINAMICAS.actualizarPreview()">
+                        </div>
+                        <div class="ig-field">
+                          <label for="igBtnReintentar">Botón para volver a verificar (máx. 20 caracteres)</label>
+                          <input type="text" id="igBtnReintentar" maxlength="20"
+                            oninput="IG_DINAMICAS.actualizarPreview()">
+                        </div>
+                      </div>
+                      <label class="ig-switch-wrap" style="font-weight:500; font-size:0.83rem;">
+                        <span class="ig-switch">
+                          <input type="checkbox" id="igMostrarBotonPerfil" checked
+                            onchange="IG_DINAMICAS.actualizarPreview()">
+                          <span class="ig-slider"></span>
+                        </span>
+                        <span>Mostrar botón directo al perfil en «¡Casi listo!»</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="ig-section">
+                    <div class="ig-section-head">
+                      <div class="ig-section-title"><span class="ig-step-num">6</span> Mensaje principal (link de
+                        registro / info)</div>
+                    </div>
+                    <p class="ig-help">Este DM <strong>siempre</strong> se envía primero cuando la persona cumple la
+                      dinámica.</p>
+                    <div class="ig-field">
+                      <label for="igMsgEntrega">Mensaje principal *</label>
+                      <textarea id="igMsgEntrega" required maxlength="1000"
+                        oninput="IG_DINAMICAS.actualizarPreview()"></textarea>
+                      <div class="ig-char-count" id="igCharCount">0 / 1000 caracteres</div>
+                    </div>
+
+                    <div class="ig-field">
+                      <label>Botones con enlace (opcional, máx. 3 por tarjeta en Instagram)</label>
+                      <div id="igEnlacesList" class="ig-dyn-list"></div>
+                      <button type="button" class="ig-add-dashed"
+                        onclick="IG_DINAMICAS.agregarEnlace('', '', true, 'igEnlacesList')">+ Agregar botón con
+                        enlace</button>
+                    </div>
+                  </div>
+
+                  <div class="ig-section">
+                    <div class="ig-section-head">
+                      <div class="ig-section-title">
+                        <span class="ig-step-num">7</span> Invitación al Podcast (opcional)
+                        <button type="button" class="ig-info-btn" title="Cómo funciona el mensaje de Podcast"
+                          onclick="IG_DINAMICAS.toggleInfo('igInfoPaso7', this)">i</button>
+                      </div>
+                      <label class="ig-switch-wrap">
+                        <span class="ig-switch">
+                          <input type="checkbox" id="igPodcastActivo" onchange="IG_DINAMICAS.togglePodcast()">
+                          <span class="ig-slider"></span>
+                        </span>
+                        <span>Enviar mensaje de Podcast</span>
+                      </label>
+                    </div>
+                    <div id="igInfoPaso7" class="ig-info-box ig-hidden">
+                      <strong>¿Cómo funciona el Paso 7?</strong>
+                      <ul>
+                        <li>Si el interruptor está <strong>apagado</strong> (o el texto y enlaces quedan vacíos), puedes
+                          guardar normal y el bot <strong>no envía este segundo DM</strong>.</li>
+                        <li>Si está <strong>encendido</strong>, se envía como un <strong>2º DM</strong> justo después
+                          del Paso 6.</li>
+                        <li>Por reglas de Instagram, los mensajes adicionales (Pasos 7 y 8) <strong>solo se envían
+                            cuando el Follow-gate (Paso 5) está encendido</strong>.</li>
+                      </ul>
+                    </div>
+                    <div id="igPodcastAvisoFG" class="ig-warn-banner ig-hidden">
+                      ⚠️ <strong>Verificación de seguidor apagada:</strong> Instagram solo permite enviar 1 mensaje
+                      directo desde un comentario sin interacción previa, así que el Paso 7 solo se enviará si activas
+                      el Paso 5.
+                    </div>
+                    <div id="igPodcastFields">
+                      <div class="ig-field">
+                        <label for="igMsgPodcast">Mensaje del podcast</label>
+                        <textarea id="igMsgPodcast" maxlength="1000"
+                          placeholder="Ej. ¡Gracias por seguirnos! Te invitamos a escuchar nuestro podcast Desobedientes Inc."
+                          oninput="IG_DINAMICAS.actualizarPreview()"></textarea>
+                      </div>
+                      <div class="ig-field">
+                        <label>Botones del podcast (máx. 3)</label>
+                        <div id="igEnlacesPodcastList" class="ig-dyn-list"></div>
+                        <button type="button" class="ig-add-dashed"
+                          onclick="IG_DINAMICAS.agregarEnlace('', '', true, 'igEnlacesPodcastList')">+ Agregar botón de
+                          podcast</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ig-section">
+                    <div class="ig-section-head">
+                      <div class="ig-section-title">
+                        <span class="ig-step-num">8</span> Mensaje extra libre (opcional)
+                        <button type="button" class="ig-info-btn" title="Cómo funciona el mensaje extra"
+                          onclick="IG_DINAMICAS.toggleInfo('igInfoPaso8', this)">i</button>
+                      </div>
+                    </div>
+                    <div id="igInfoPaso8" class="ig-info-box ig-hidden">
+                      <strong>Espacio libre para invitaciones ocasionales:</strong>
+                      <ul>
+                        <li><strong>Si lo dejas en blanco, no pasa nada:</strong> puedes guardar normalmente y el bot
+                          solo enviará los mensajes anteriores.</li>
+                        <li>Si escribes texto (o agregas botones), el bot lo enviará como un <strong>DM adicional al
+                            final</strong> (después del Paso 6 y del Paso 7 si está activo).</li>
+                        <li>Igual que el Paso 7, requiere tener activado el <strong>Follow-gate (Paso 5)</strong> para
+                          que Instagram permita enviar varios DMs seguidos.</li>
+                      </ul>
+                    </div>
+                    <div id="igExtraAvisoFG" class="ig-warn-banner ig-hidden">
+                      ⚠️ <strong>Verificación de seguidor apagada:</strong> este mensaje extra solo se envía cuando el
+                      Paso 5 (Follow-gate) está activado.
+                    </div>
+                    <p class="ig-help">Úsalo solo cuando quieras agregar otra invitación o aviso. Si se queda vacío, no
+                      se envía nada.</p>
+                    <div class="ig-field">
+                      <label for="igMsgExtra">Mensaje adicional (opcional)</label>
+                      <textarea id="igMsgExtra" maxlength="1000"
+                        placeholder="Déjalo vacío si no necesitas mandar un mensaje extra..."
+                        oninput="IG_DINAMICAS.actualizarPreview()"></textarea>
+                      <div class="ig-char-count" id="igCharCountExtra">0 / 1000 caracteres</div>
+                    </div>
+                    <div class="ig-field">
+                      <label>Botones opcionales (máx. 3)</label>
+                      <div id="igEnlacesExtraList" class="ig-dyn-list"></div>
+                      <button type="button" class="ig-add-dashed"
+                        onclick="IG_DINAMICAS.agregarEnlace('', '', true, 'igEnlacesExtraList')">+ Agregar botón
+                        extra</button>
+                    </div>
+                  </div>
+
+                  <div class="ig-form-actions">
+                    <button type="submit" id="igGuardarBtn" class="ig-btn primary">Guardar dinámica</button>
+                    <button type="button" class="ig-btn secondary"
+                      onclick="IG_DINAMICAS.volverDesdeEditor()">Cancelar</button>
+                  </div>
+                </form>
+
+                <aside class="ig-preview-sticky">
+                  <div class="ig-phone">
+                    <div class="ig-phone-screen">
+                      <div class="ig-phone-top">
+                        <span id="igSimHandleTop">@casagaviotaac</span>
+                        <span style="color:#8A7480; font-weight:500;">Vista previa</span>
+                      </div>
+
+                      <div class="ig-phone-tabs">
+                        <button type="button" class="ig-phone-tab active" id="igPrevTabCmt"
+                          onclick="IG_DINAMICAS.cambiarTabPreview('comentario')">1. Comentario</button>
+                        <button type="button" class="ig-phone-tab" id="igPrevTabDm"
+                          onclick="IG_DINAMICAS.cambiarTabPreview('dm')">2. Flujo DM</button>
+                      </div>
+
+                      <div class="ig-phone-body" id="igPrevComentario">
+                        <div class="ig-sim-post">
+                          <div class="ig-sim-post-bar">
+                            <span class="ig-sim-avatar">CG</span>
+                            <span id="igSimHandlePost">casagaviotaac</span>
+                          </div>
+                          <div class="ig-media-box ig-sim-post-art" id="igSimPostArt"></div>
+                          <div class="ig-sim-post-cap" id="igSimPostCap"></div>
+                        </div>
+
+                        <div class="ig-sim-comment-box">
+                          <input type="text" id="igSimCommentInput" placeholder="Prueba comentar aquí..."
+                            value="Gaviota!!">
+                          <button type="button" onclick="IG_DINAMICAS.simularComentario()">Probar</button>
+                        </div>
+
+                        <div id="igSimMatchBadge"></div>
+                        <div class="ig-sim-thread" id="igSimThread"></div>
+                      </div>
+
+                      <div class="ig-phone-body ig-hidden" id="igPrevDm">
+                        <div class="ig-sim-user-state">
+                          <span>Simular persona:</span>
+                          <button type="button" id="igSimFollowToggle" class="ig-sim-pill-btn not-following"
+                            onclick="IG_DINAMICAS.alternarSimSeguidor()">
+                            No nos sigue
+                          </button>
+                        </div>
+                        <div class="ig-dm-stream" id="igDmStream"></div>
+                        <div style="margin-top:auto; padding-top:8px; text-align:center;">
+                          <button type="button" class="ig-btn ghost sm" onclick="IG_DINAMICAS.reiniciarSimDM()">↺
+                            Reiniciar conversación DM</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="ig-help" style="text-align:center; margin-top:10px; margin-bottom:0;">
+                    Da clic en los botones dentro del teléfono para probar el flujo real de quien <strong>sí
+                      sigue</strong> y quien <strong>no sigue</strong>.
+                  </p>
+                </aside>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── MODAL: SELECTOR DE PUBLICACIONES DE INSTAGRAM ─── -->
+          <div id="igPostsModal" class="ig-modal-backdrop ig-hidden"
+            onclick="if(event.target===this) IG_DINAMICAS.cerrarSelectorPosts()">
+            <div class="ig-modal">
+              <div class="ig-modal-head">
+                <div>
+                  <h3>Elegir publicación de Instagram</h3>
+                  <p id="igModalPostsSub" style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">
+                    Publicaciones recientes de la cuenta conectada.</p>
                 </div>
-                <p class="ig-help" style="text-align:center; margin-top:10px; margin-bottom:0;">
-                  Da clic en los botones dentro del teléfono para probar el flujo real de quien <strong>sí sigue</strong> y quien <strong>no sigue</strong>.
-                </p>
-              </aside>
-            </div>
-          </div>
-        </div>
-
-        <!-- ─── MODAL: SELECTOR DE PUBLICACIONES DE INSTAGRAM ─── -->
-        <div id="igPostsModal" class="ig-modal-backdrop ig-hidden" onclick="if(event.target===this) IG_DINAMICAS.cerrarSelectorPosts()">
-          <div class="ig-modal">
-            <div class="ig-modal-head">
-              <div>
-                <h3>Elegir publicación de Instagram</h3>
-                <p id="igModalPostsSub" style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">Publicaciones recientes de la cuenta conectada.</p>
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <button type="button" class="ig-btn secondary sm" id="igRefreshPostsBtn"
+                    onclick="IG_DINAMICAS.refrescarPostsDesdeModal()">↻ Actualizar</button>
+                  <button type="button" class="ig-icon-btn" onclick="IG_DINAMICAS.cerrarSelectorPosts()"
+                    title="Cerrar">✕</button>
+                </div>
               </div>
-              <div style="display:flex; gap:8px; align-items:center;">
-                <button type="button" class="ig-btn secondary sm" id="igRefreshPostsBtn" onclick="IG_DINAMICAS.refrescarPostsDesdeModal()">↻ Actualizar</button>
-                <button type="button" class="ig-icon-btn" onclick="IG_DINAMICAS.cerrarSelectorPosts()" title="Cerrar">✕</button>
+              <div class="ig-modal-body">
+                <div id="igPostsGrid" class="ig-posts-grid"></div>
               </div>
             </div>
-            <div class="ig-modal-body">
-              <div id="igPostsGrid" class="ig-posts-grid"></div>
-            </div>
           </div>
-        </div>
 
-      </section>
-      <!-- ═══════════════════════════════════════════════════════════════════
+        </section>
+        <!-- ═══════════════════════════════════════════════════════════════════
            FIN HTML TRASPASABLE A admin.html
            ═══════════════════════════════════════════════════════════════════ -->
 
-    </div>
-  </main>
-</div>
+      </div>
+    </main>
+  </div>
 
-<script>
-  /* ═════════════════════════════════════════════════════════════════════════
-     INICIO JS TRASPASABLE A admin.html (encapsulado en IG_DINAMICAS)
-     - Publicaciones: ya se consultan en vivo a GET /api/admin/instagram/posts
-     - Dinámicas: en esta etapa se guardan en localStorage (Fase 2 -> MongoDB)
-     ═════════════════════════════════════════════════════════════════════════ */
-  const IG_DINAMICAS = (() => {
-    const STORAGE_KEY = 'gaviota_ig_dinamicas_mockup_v1';
-    const SS_KEY = 'gaviota_panel_sesion'; // misma clave que usa public/admin.html
+  <script>
+    /* ═════════════════════════════════════════════════════════════════════════
+       INICIO JS TRASPASABLE A admin.html (encapsulado en IG_DINAMICAS)
+       - Publicaciones: ya se consultan en vivo a GET /api/admin/instagram/posts
+       - Dinámicas: en esta etapa se guardan en localStorage (Fase 2 -> MongoDB)
+       ═════════════════════════════════════════════════════════════════════════ */
+    const IG_DINAMICAS = (() => {
+      const STORAGE_KEY = 'gaviota_ig_dinamicas_mockup_v1';
+      const SS_KEY = 'gaviota_panel_sesion'; // misma clave que usa public/admin.html
 
-    const POST_GLOBAL = {
-      id: '*',
-      mediaType: 'GLOBAL',
-      tituloCorto: 'Cualquier publicación',
-      caption: 'Aplica a cualquier Post, Reel o anuncio de la cuenta donde comenten la palabra clave.',
-      imagenUrl: '',
-      fecha: 'Siempre disponible',
-      gradient: 'linear-gradient(135deg, #5B21B6 0%, #D63381 100%)',
-      permalink: '',
-    };
-
-    const DEMO_POSTS = [
-      {
-        id: '18024190011223344',
-        mediaType: 'REEL / VIDEO',
-        tituloCorto: 'Taller de Lectura para Mujeres',
-        caption: '🌷 ¿Te gustaría sumarte al Taller de Lectura para Mujeres? Comenta "GAVIOTA" y te enviamos toda la información por DM.',
+      const POST_GLOBAL = {
+        id: '*',
+        mediaType: 'GLOBAL',
+        tituloCorto: 'Cualquier publicación',
+        caption: 'Aplica a cualquier Post, Reel o anuncio de la cuenta donde comenten la palabra clave.',
         imagenUrl: '',
-        fecha: 'Ejemplo · Hace 2 días',
-        gradient: 'linear-gradient(135deg, #D63381 0%, #FF7AA8 100%)',
-        permalink: '',
-      },
-      {
-        id: '18024190055667788',
-        mediaType: 'POST',
-        tituloCorto: 'Convocatoria Empoderamiento Económico',
-        caption: '📣 ¡Abrimos nueva convocatoria de cursos de empoderamiento económico! Comenta "CURSO" para recibir fechas, requisitos y enlace de registro.',
-        imagenUrl: '',
-        fecha: 'Ejemplo · Hace 5 días',
-        gradient: 'linear-gradient(135deg, #16AAB4 0%, #0E6E75 100%)',
-        permalink: '',
-      },
-      {
-        id: '18024190099887766',
-        mediaType: 'REEL / VIDEO',
-        tituloCorto: 'Nuevo episodio: Desobedientes',
-        caption: '🎙️ Ya salió el nuevo episodio de nuestro podcast. Comenta "PODCAST" y te mandamos el enlace directo a Spotify y YouTube.',
-        imagenUrl: '',
-        fecha: 'Ejemplo · Hace 1 semana',
-        gradient: 'linear-gradient(135deg, #A3225E 0%, #16AAB4 100%)',
-        permalink: '',
-      },
-    ];
-
-    const DEMO_DINAMICAS = [
-      {
-        id: 'din-demo-1',
-        mediaId: '18024190011223344',
-        nombre: 'Ejemplo — Palabra GAVIOTA',
-        activa: true,
-        expiraEn: '',
-        modoCoincidencia: 'contiene',
-        palabrasClave: ['gaviota'],
-        respuestasComentario: [
-          '¡Listo! Te envié la info por DM 💙 Si aún no nos sigues, revisa tu carpeta de Solicitudes.',
-          '¡Enviado! Revisa tus mensajes privados ✨',
-        ],
-        pedirSeguir: true,
-        mensajeInicialDM: '¡Hola! 💙 Gracias por comentar. Toca el botón de abajo para enviarte el enlace:',
-        textoBotonInicial: 'Quiero la info 💙',
-        mensajeNoSigue: '¡Casi listo! Antes de enviarte el enlace, síguenos en @casagaviotaac y toca aquí para verificar 💜',
-        textoBotonReintentar: 'Ya los sigo ✅',
-        mensajeEntrega: '¡Gracias por seguirnos! 🌷 Aquí tienes toda la información:',
-        enlaces: [{ texto: 'Ver información', url: 'https://casagaviota.org.mx' }],
-        stats: { comentarios: 0, entregas: 0 },
-      },
-    ];
-
-    // ─── Sesión compartida con admin.html ───
-    let sesion = null;
-    let modoEmergencia = false;
-    let modoDemo = false;
-
-    function cargarSesionGuardada() {
-      try {
-        const raw = sessionStorage.getItem(SS_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch {
-        return null;
-      }
-    }
-
-    function guardarSesion(s) {
-      sesion = s;
-      try {
-        if (s) sessionStorage.setItem(SS_KEY, JSON.stringify(s));
-        else sessionStorage.removeItem(SS_KEY);
-      } catch { /* ignore */ }
-    }
-
-    async function apiFetch(ruta, { method = 'GET', body } = {}) {
-      const headers = {};
-      if (sesion?.token) headers.Authorization = 'Bearer ' + sesion.token;
-      let payload;
-      if (body !== undefined) {
-        headers['Content-Type'] = 'application/json';
-        payload = JSON.stringify(body);
-      }
-      const res = await fetch(ruta, { method, headers, body: payload });
-      let data = {};
-      try { data = await res.json(); } catch { /* sin JSON */ }
-      if (res.status === 401 && data.codigo === 'SESION') {
-        guardarSesion(null);
-        mostrarVistaLogin('Tu sesión terminó. Vuelve a iniciar sesión.');
-        throw new Error(data.error || 'Sesión expirada');
-      }
-      return { ok: res.ok, status: res.status, data };
-    }
-
-    // ─── Capa de datos (API real -> MongoDB; localStorage solo en modoDemo) ───
-    let tipoAlmacen = 'mongo'; // 'mongo' | 'archivo' | 'demo'
-
-    const DEMO_STORAGE = {
-      leer() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) return parsed;
-          }
-        } catch { /* fallback */ }
-        return [];
-      },
-      escribir(lista) {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(lista)); } catch { /* ignore */ }
-      },
-    };
-
-    const DATA_ADAPTER = {
-      async listarPostsReales({ after = '', refresh = false } = {}) {
-        const qs = new URLSearchParams({ limit: '24' });
-        if (after) qs.set('after', after);
-        if (refresh) qs.set('refresh', '1');
-        return apiFetch(`/api/admin/instagram/posts?${qs.toString()}`);
-      },
-      async listarDinamicas() {
-        if (modoDemo) {
-          tipoAlmacen = 'demo';
-          return DEMO_STORAGE.leer();
-        }
-        const { ok, data } = await apiFetch('/api/admin/instagram/dinamicas');
-        if (!ok || !data.success) throw new Error(data.error || 'No se pudieron cargar las dinámicas.');
-        tipoAlmacen = data.almacen || 'mongo';
-        return Array.isArray(data.dinamicas) ? data.dinamicas : [];
-      },
-      async guardarDinamica(item) {
-        if (modoDemo) {
-          const lista = DEMO_STORAGE.leer();
-          const idx = lista.findIndex((d) => d.id === item.id);
-          if (idx >= 0) {
-            lista[idx] = { ...lista[idx], ...item };
-          } else {
-            item.id = 'din-' + Date.now();
-            item.stats = { comentarios: 0, dmsEnviados: 0, entregas: 0 };
-            lista.unshift(item);
-          }
-          DEMO_STORAGE.escribir(lista);
-          return item;
-        }
-        const ruta = item.id
-          ? `/api/admin/instagram/dinamicas/${encodeURIComponent(item.id)}`
-          : '/api/admin/instagram/dinamicas';
-        const method = item.id ? 'PUT' : 'POST';
-        const { ok, data } = await apiFetch(ruta, { method, body: item });
-        if (!ok || !data.success) throw new Error(data.error || 'No se pudo guardar la dinámica.');
-        if (data.almacen) tipoAlmacen = data.almacen;
-        return data.dinamica;
-      },
-      async cambiarEstado(id, activa) {
-        if (modoDemo) {
-          const lista = DEMO_STORAGE.leer();
-          const d = lista.find((x) => x.id === id);
-          if (d) d.activa = activa;
-          DEMO_STORAGE.escribir(lista);
-          return d;
-        }
-        const { ok, data } = await apiFetch(`/api/admin/instagram/dinamicas/${encodeURIComponent(id)}/estado`, {
-          method: 'PATCH',
-          body: { activa },
-        });
-        if (!ok || !data.success) throw new Error(data.error || 'No se pudo cambiar el estado.');
-        return data.dinamica;
-      },
-      async eliminarDinamica(id) {
-        if (modoDemo) {
-          DEMO_STORAGE.escribir(DEMO_STORAGE.leer().filter((x) => x.id !== id));
-          return;
-        }
-        const { ok, data } = await apiFetch(`/api/admin/instagram/dinamicas/${encodeURIComponent(id)}`, {
-          method: 'DELETE',
-        });
-        if (!ok || !data.success) throw new Error(data.error || 'No se pudo eliminar la dinámica.');
-      },
-    };
-
-    // ─── Estado local ───
-    let postsCuenta = [];       // publicaciones reales (o demo si modoDemo)
-    let cuentaIG = null;        // { id, username, name, profilePictureUrl, mediaCount }
-    let estadoConexion = 'idle'; // 'live' | 'demo' | 'error' | 'loading'
-    let errorConexion = null;
-    let pagingIG = { nextCursor: null, hayMas: false };
-
-    let dinamicas = [];
-    let filtroLista = 'todas';
-    let filtroFeed = 'todas';
-    let vistaPreviaAEditor = 'publicaciones';
-
-    let postSeleccionadoId = '*';
-    let simTab = 'comentario';
-    let simUserFollows = false;
-    let simDmStep = 'initial';
-
-    const $ = (id) => document.getElementById(id);
-    const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
-    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-    function mostrarAlerta(msg, ok = true) {
-      const box = $('igAlert');
-      box.textContent = msg;
-      box.className = 'ig-alert show ' + (ok ? 'ok' : 'err');
-      clearTimeout(box._t);
-      box._t = setTimeout(() => box.classList.remove('show'), 5000);
-    }
-
-    function todosLosPosts() {
-      return [POST_GLOBAL, ...postsCuenta];
-    }
-
-    function obtenerPost(mediaId, fallbackMeta = null) {
-      if (mediaId === '*') return POST_GLOBAL;
-      const encontrado = postsCuenta.find((p) => p.id === mediaId);
-      if (encontrado) return encontrado;
-      if (fallbackMeta) return { ...POST_GLOBAL, ...fallbackMeta, id: mediaId };
-      return {
-        id: mediaId,
-        mediaType: 'POST',
-        tituloCorto: `Publicación ${String(mediaId).slice(-6)}`,
-        caption: 'Publicación vinculada por ID (carga más publicaciones o actualiza desde Instagram para ver su portada).',
-        imagenUrl: '',
-        fecha: '',
-        gradient: 'linear-gradient(135deg, #3A2430 0%, #D63381 100%)',
+        fecha: 'Siempre disponible',
+        gradient: 'linear-gradient(135deg, #5B21B6 0%, #D63381 100%)',
         permalink: '',
       };
-    }
 
-    function dinamicaDePost(mediaId) {
-      return dinamicas.find((d) => d.mediaId === mediaId) || null;
-    }
+      const DEMO_POSTS = [
+        {
+          id: '18024190011223344',
+          mediaType: 'REEL / VIDEO',
+          tituloCorto: 'Taller de Lectura para Mujeres',
+          caption: '🌷 ¿Te gustaría sumarte al Taller de Lectura para Mujeres? Comenta "GAVIOTA" y te enviamos toda la información por DM.',
+          imagenUrl: '',
+          fecha: 'Ejemplo · Hace 2 días',
+          gradient: 'linear-gradient(135deg, #D63381 0%, #FF7AA8 100%)',
+          permalink: '',
+        },
+        {
+          id: '18024190055667788',
+          mediaType: 'POST',
+          tituloCorto: 'Convocatoria Empoderamiento Económico',
+          caption: '📣 ¡Abrimos nueva convocatoria de cursos de empoderamiento económico! Comenta "CURSO" para recibir fechas, requisitos y enlace de registro.',
+          imagenUrl: '',
+          fecha: 'Ejemplo · Hace 5 días',
+          gradient: 'linear-gradient(135deg, #16AAB4 0%, #0E6E75 100%)',
+          permalink: '',
+        },
+        {
+          id: '18024190099887766',
+          mediaType: 'REEL / VIDEO',
+          tituloCorto: 'Nuevo episodio: Desobedientes',
+          caption: '🎙️ Ya salió el nuevo episodio de nuestro podcast. Comenta "PODCAST" y te mandamos el enlace directo a Spotify y YouTube.',
+          imagenUrl: '',
+          fecha: 'Ejemplo · Hace 1 semana',
+          gradient: 'linear-gradient(135deg, #A3225E 0%, #16AAB4 100%)',
+          permalink: '',
+        },
+      ];
 
-    function renderMediaInner(post, statusBadgeHtml = '') {
-      const imgTag = post.imagenUrl
-        ? `<img src="${esc(post.imagenUrl)}" alt="${esc(post.tituloCorto)}" loading="lazy" onerror="this.remove()">`
-        : '';
-      return `
+      const DEFAULT_PODCAST_MSG = '¡Gracias por seguirnos! 💜 También te invitamos a escuchar Desobedientes Inc., el podcast de Casa Gaviota, disponible en YouTube y Spotify:';
+      const DEFAULT_PODCAST_LINKS = [
+        { texto: 'Velo en YouTube', url: 'https://youtube.com/playlist?list=PLPZyuze6psTuqMaDnYxC8wy9lgK2Vv1-M&si=IlPjBRXvBtDH0Z9J' },
+        { texto: 'Escúchalo en Spotify', url: 'https://open.spotify.com/show/4B290kg22YjcDQIy6J6qPe?si=03b0931dbbdf428c' },
+      ];
+
+      const DEMO_DINAMICAS = [
+        {
+          id: 'din-demo-1',
+          mediaId: '18024190011223344',
+          nombre: 'Ejemplo — Palabra GAVIOTA',
+          activa: true,
+          expiraEn: '',
+          modoCoincidencia: 'contiene',
+          palabrasClave: ['gaviota'],
+          respuestasComentario: [
+            '¡Listo! Te envié la info por DM 💙 Si aún no nos sigues, revisa tu carpeta de Solicitudes.',
+            '¡Enviado! Revisa tus mensajes privados ✨',
+          ],
+          pedirSeguir: true,
+          mensajeInicialDM: '¡Hola! 💙 Gracias por comentar. Toca el botón de abajo para enviarte el enlace:',
+          textoBotonInicial: 'Quiero la info 💙',
+          mensajeNoSigue: '¡Casi listo! Antes de enviarte el enlace, síguenos en @casagaviotaac y toca aquí para verificar 💜',
+          textoBotonReintentar: 'Ya los sigo ✅',
+          mensajeEntrega: '¡Gracias por seguirnos! 🌷 Aquí tienes toda la información:',
+          enlaces: [{ texto: 'Ver información', url: 'https://casagaviota.org.mx' }],
+          stats: { comentarios: 0, entregas: 0 },
+        },
+      ];
+
+      // ─── Sesión compartida con admin.html ───
+      let sesion = null;
+      let modoEmergencia = false;
+      let modoDemo = false;
+
+      function cargarSesionGuardada() {
+        try {
+          const raw = sessionStorage.getItem(SS_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function guardarSesion(s) {
+        sesion = s;
+        try {
+          if (s) sessionStorage.setItem(SS_KEY, JSON.stringify(s));
+          else sessionStorage.removeItem(SS_KEY);
+        } catch { /* ignore */ }
+      }
+
+      async function apiFetch(ruta, { method = 'GET', body } = {}) {
+        const headers = {};
+        if (sesion?.token) headers.Authorization = 'Bearer ' + sesion.token;
+        let payload;
+        if (body !== undefined) {
+          headers['Content-Type'] = 'application/json';
+          payload = JSON.stringify(body);
+        }
+        const res = await fetch(ruta, { method, headers, body: payload });
+        let data = {};
+        try { data = await res.json(); } catch { /* sin JSON */ }
+        if (res.status === 401 && data.codigo === 'SESION') {
+          guardarSesion(null);
+          mostrarVistaLogin('Tu sesión terminó. Vuelve a iniciar sesión.');
+          throw new Error(data.error || 'Sesión expirada');
+        }
+        return { ok: res.ok, status: res.status, data };
+      }
+
+      // ─── Capa de datos (API real -> MongoDB; localStorage solo en modoDemo) ───
+      let tipoAlmacen = 'mongo'; // 'mongo' | 'archivo' | 'demo'
+
+      const DEMO_STORAGE = {
+        leer() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (Array.isArray(parsed)) return parsed;
+            }
+          } catch { /* fallback */ }
+          return [];
+        },
+        escribir(lista) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(lista)); } catch { /* ignore */ }
+        },
+      };
+
+      const DATA_ADAPTER = {
+        async listarPostsReales({ after = '', refresh = false } = {}) {
+          const qs = new URLSearchParams({ limit: '24' });
+          if (after) qs.set('after', after);
+          if (refresh) qs.set('refresh', '1');
+          return apiFetch(`/api/admin/instagram/posts?${qs.toString()}`);
+        },
+        async listarDinamicas() {
+          if (modoDemo) {
+            tipoAlmacen = 'demo';
+            return DEMO_STORAGE.leer();
+          }
+          const { ok, data } = await apiFetch('/api/admin/instagram/dinamicas');
+          if (!ok || !data.success) throw new Error(data.error || 'No se pudieron cargar las dinámicas.');
+          tipoAlmacen = data.almacen || 'mongo';
+          return Array.isArray(data.dinamicas) ? data.dinamicas : [];
+        },
+        async guardarDinamica(item) {
+          if (modoDemo) {
+            const lista = DEMO_STORAGE.leer();
+            const idx = lista.findIndex((d) => d.id === item.id);
+            if (idx >= 0) {
+              lista[idx] = { ...lista[idx], ...item };
+            } else {
+              item.id = 'din-' + Date.now();
+              item.stats = { comentarios: 0, dmsEnviados: 0, entregas: 0 };
+              lista.unshift(item);
+            }
+            DEMO_STORAGE.escribir(lista);
+            return item;
+          }
+          const ruta = item.id
+            ? `/api/admin/instagram/dinamicas/${encodeURIComponent(item.id)}`
+            : '/api/admin/instagram/dinamicas';
+          const method = item.id ? 'PUT' : 'POST';
+          const { ok, data } = await apiFetch(ruta, { method, body: item });
+          if (!ok || !data.success) throw new Error(data.error || 'No se pudo guardar la dinámica.');
+          if (data.almacen) tipoAlmacen = data.almacen;
+          return data.dinamica;
+        },
+        async cambiarEstado(id, activa) {
+          if (modoDemo) {
+            const lista = DEMO_STORAGE.leer();
+            const d = lista.find((x) => x.id === id);
+            if (d) d.activa = activa;
+            DEMO_STORAGE.escribir(lista);
+            return d;
+          }
+          const { ok, data } = await apiFetch(`/api/admin/instagram/dinamicas/${encodeURIComponent(id)}/estado`, {
+            method: 'PATCH',
+            body: { activa },
+          });
+          if (!ok || !data.success) throw new Error(data.error || 'No se pudo cambiar el estado.');
+          return data.dinamica;
+        },
+        async eliminarDinamica(id) {
+          if (modoDemo) {
+            DEMO_STORAGE.escribir(DEMO_STORAGE.leer().filter((x) => x.id !== id));
+            return;
+          }
+          const { ok, data } = await apiFetch(`/api/admin/instagram/dinamicas/${encodeURIComponent(id)}`, {
+            method: 'DELETE',
+          });
+          if (!ok || !data.success) throw new Error(data.error || 'No se pudo eliminar la dinámica.');
+        },
+      };
+
+      // ─── Estado local ───
+      let postsCuenta = [];       // publicaciones reales (o demo si modoDemo)
+      let cuentaIG = null;        // { id, username, name, profilePictureUrl, mediaCount }
+      let estadoConexion = 'idle'; // 'live' | 'demo' | 'error' | 'loading'
+      let errorConexion = null;
+      let pagingIG = { nextCursor: null, hayMas: false };
+
+      let dinamicas = [];
+      let filtroLista = 'todas';
+      let filtroFeed = 'todas';
+      let vistaPreviaAEditor = 'publicaciones';
+
+      let postSeleccionadoId = '*';
+      let simTab = 'comentario';
+      let simUserFollows = false;
+      let simDmStep = 'initial';
+      let simIntentos = 0;
+
+      const $ = (id) => document.getElementById(id);
+      const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      function estaExpiradaDin(d) {
+        if (!d?.expiraEn) return false;
+        const hora = d.expiraHora && /^([01]\d|2[0-3]):[0-5]\d$/.test(d.expiraHora) ? `${d.expiraHora}:59` : '23:59:59';
+        const limite = new Date(`${d.expiraEn}T${hora}-06:00`);
+        return !Number.isNaN(limite.getTime()) && Date.now() > limite.getTime();
+      }
+
+      function formatearExpira(d) {
+        if (!d?.expiraEn) return '';
+        return d.expiraHora ? `${d.expiraEn} ${d.expiraHora} CDMX` : `${d.expiraEn} 23:59 CDMX`;
+      }
+
+      function toggleInfo(id, btn) {
+        const box = $(id);
+        if (!box) return;
+        const abierto = !box.classList.toggle('ig-hidden');
+        if (btn) btn.classList.toggle('open', abierto);
+      }
+
+      function alCambiarFechaExpira() {
+        if (!$('igExpira').value) $('igExpiraHora').value = '';
+      }
+
+      function mostrarAlerta(msg, ok = true) {
+        const box = $('igAlert');
+        box.textContent = msg;
+        box.className = 'ig-alert show ' + (ok ? 'ok' : 'err');
+        clearTimeout(box._t);
+        box._t = setTimeout(() => box.classList.remove('show'), 5000);
+      }
+
+      function todosLosPosts() {
+        return [POST_GLOBAL, ...postsCuenta];
+      }
+
+      function obtenerPost(mediaId, fallbackMeta = null) {
+        if (mediaId === '*') return POST_GLOBAL;
+        const encontrado = postsCuenta.find((p) => p.id === mediaId);
+        if (encontrado) return encontrado;
+        if (fallbackMeta) return { ...POST_GLOBAL, ...fallbackMeta, id: mediaId };
+        return {
+          id: mediaId,
+          mediaType: 'POST',
+          tituloCorto: `Publicación ${String(mediaId).slice(-6)}`,
+          caption: 'Publicación vinculada por ID (carga más publicaciones o actualiza desde Instagram para ver su portada).',
+          imagenUrl: '',
+          fecha: '',
+          gradient: 'linear-gradient(135deg, #3A2430 0%, #D63381 100%)',
+          permalink: '',
+        };
+      }
+
+      function dinamicaDePost(mediaId) {
+        return dinamicas.find((d) => d.mediaId === mediaId) || null;
+      }
+
+      function renderMediaInner(post, statusBadgeHtml = '') {
+        const imgTag = post.imagenUrl
+          ? `<img src="${esc(post.imagenUrl)}" alt="${esc(post.tituloCorto)}" loading="lazy" onerror="this.remove()">`
+          : '';
+        return `
         ${imgTag}
         <span class="ig-thumb-type">${esc(post.mediaType)}</span>
         ${statusBadgeHtml}
         <span class="ig-media-fallback">${esc(post.tituloCorto)}</span>
       `;
-    }
-
-    // ─── Login / Sesión ───
-    function actualizarSidebarSesion() {
-      const chip = $('standaloneUserChip');
-      const logoutBtn = $('navCerrarSesion');
-      if (!chip || !logoutBtn) return;
-      if (sesion?.usuario) {
-        chip.innerHTML = `<b>${esc(sesion.usuario.nombre || 'Sesión activa')}</b>${esc(sesion.usuario.correo || 'Acceso de emergencia')}`;
-        chip.classList.remove('ig-hidden');
-        logoutBtn.classList.remove('ig-hidden');
-      } else {
-        chip.classList.add('ig-hidden');
-        logoutBtn.classList.add('ig-hidden');
       }
-    }
 
-    function mostrarVistaLogin(errMsg = '') {
-      $('igAppWrap').classList.add('ig-hidden');
-      $('igVistaLogin').classList.remove('ig-hidden');
-      const errBox = $('igLoginErr');
-      if (errMsg) {
-        errBox.textContent = errMsg;
-        errBox.classList.add('show');
-      } else {
-        errBox.classList.remove('show');
-      }
-      actualizarSidebarSesion();
-    }
-
-    function toggleEmergencia() {
-      modoEmergencia = !modoEmergencia;
-      $('igLoginCorreoWrap').classList.toggle('ig-hidden', modoEmergencia);
-      $('igLoginPassLabel').textContent = modoEmergencia ? 'Contraseña de emergencia' : 'Contraseña';
-      $('igToggleEmergenciaBtn').textContent = modoEmergencia ? 'Entrar con correo personal' : 'Acceso de emergencia';
-      $('igLoginAyuda').textContent = modoEmergencia
-        ? 'Usa la contraseña ADMIN_PASSWORD / ADMIN_API_KEY configurada en el servidor.'
-        : 'Usa el mismo acceso del panel interno (correo y contraseña).';
-      $('igLoginPass').focus();
-    }
-
-    async function iniciarSesion(e) {
-      e.preventDefault();
-      const btn = $('igLoginBtn');
-      const errBox = $('igLoginErr');
-      errBox.classList.remove('show');
-      btn.disabled = true;
-      btn.textContent = 'Verificando...';
-
-      try {
-        const body = modoEmergencia
-          ? { password: $('igLoginPass').value, emergencia: true }
-          : { correo: $('igLoginCorreo').value.trim(), password: $('igLoginPass').value };
-
-        const res = await fetch('/api/admin/auth/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.success) {
-          throw new Error(data.error || 'No se pudo iniciar sesión.');
+      // ─── Login / Sesión ───
+      function actualizarSidebarSesion() {
+        const chip = $('standaloneUserChip');
+        const logoutBtn = $('navCerrarSesion');
+        if (!chip || !logoutBtn) return;
+        if (sesion?.usuario) {
+          chip.innerHTML = `<b>${esc(sesion.usuario.nombre || 'Sesión activa')}</b>${esc(sesion.usuario.correo || 'Acceso de emergencia')}`;
+          chip.classList.remove('ig-hidden');
+          logoutBtn.classList.remove('ig-hidden');
+        } else {
+          chip.classList.add('ig-hidden');
+          logoutBtn.classList.add('ig-hidden');
         }
+      }
 
-        guardarSesion({ token: data.token, usuario: data.usuario, debeCambiarPassword: data.debeCambiarPassword });
+      function mostrarVistaLogin(errMsg = '') {
+        $('igAppWrap').classList.add('ig-hidden');
+        $('igVistaLogin').classList.remove('ig-hidden');
+        const errBox = $('igLoginErr');
+        if (errMsg) {
+          errBox.textContent = errMsg;
+          errBox.classList.add('show');
+        } else {
+          errBox.classList.remove('show');
+        }
+        actualizarSidebarSesion();
+      }
+
+      function toggleEmergencia() {
+        modoEmergencia = !modoEmergencia;
+        $('igLoginCorreoWrap').classList.toggle('ig-hidden', modoEmergencia);
+        $('igLoginPassLabel').textContent = modoEmergencia ? 'Contraseña de emergencia' : 'Contraseña';
+        $('igToggleEmergenciaBtn').textContent = modoEmergencia ? 'Entrar con correo personal' : 'Acceso de emergencia';
+        $('igLoginAyuda').textContent = modoEmergencia
+          ? 'Usa la contraseña ADMIN_PASSWORD / ADMIN_API_KEY configurada en el servidor.'
+          : 'Usa el mismo acceso del panel interno (correo y contraseña).';
+        $('igLoginPass').focus();
+      }
+
+      async function iniciarSesion(e) {
+        e.preventDefault();
+        const btn = $('igLoginBtn');
+        const errBox = $('igLoginErr');
+        errBox.classList.remove('show');
+        btn.disabled = true;
+        btn.textContent = 'Verificando...';
+
+        try {
+          const body = modoEmergencia
+            ? { password: $('igLoginPass').value, emergencia: true }
+            : { correo: $('igLoginCorreo').value.trim(), password: $('igLoginPass').value };
+
+          const res = await fetch('/api/admin/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.success) {
+            throw new Error(data.error || 'No se pudo iniciar sesión.');
+          }
+
+          guardarSesion({ token: data.token, usuario: data.usuario, debeCambiarPassword: data.debeCambiarPassword });
+          modoDemo = false;
+          $('igVistaLogin').classList.add('ig-hidden');
+          $('igAppWrap').classList.remove('ig-hidden');
+          actualizarSidebarSesion();
+          irAPublicaciones();
+          await Promise.all([cargarDinamicasReales(), cargarPostsReales({ refresh: false })]);
+        } catch (err) {
+          errBox.textContent = err.message || 'No se pudo conectar con el servidor.';
+          errBox.classList.add('show');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Entrar y cargar publicaciones';
+        }
+      }
+
+      function cerrarSesion() {
+        guardarSesion(null);
         modoDemo = false;
+        postsCuenta = [];
+        cuentaIG = null;
+        mostrarVistaLogin();
+      }
+
+      function entrarModoDemo() {
+        modoDemo = true;
+        tipoAlmacen = 'demo';
+        estadoConexion = 'demo';
+        errorConexion = null;
+        cuentaIG = { username: 'casagaviotaac', name: 'Casa Gaviota (Ejemplo)' };
+        postsCuenta = JSON.parse(JSON.stringify(DEMO_POSTS));
+        pagingIG = { nextCursor: null, hayMas: false };
+        dinamicas = DEMO_STORAGE.leer();
+        if (!dinamicas.length) {
+          dinamicas = JSON.parse(JSON.stringify(DEMO_DINAMICAS));
+          DEMO_STORAGE.escribir(dinamicas);
+        }
         $('igVistaLogin').classList.add('ig-hidden');
         $('igAppWrap').classList.remove('ig-hidden');
-        actualizarSidebarSesion();
+        renderConnBar();
         irAPublicaciones();
-        await Promise.all([cargarDinamicasReales(), cargarPostsReales({ refresh: false })]);
-      } catch (err) {
-        errBox.textContent = err.message || 'No se pudo conectar con el servidor.';
-        errBox.classList.add('show');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Entrar y cargar publicaciones';
-      }
-    }
-
-    function cerrarSesion() {
-      guardarSesion(null);
-      modoDemo = false;
-      postsCuenta = [];
-      cuentaIG = null;
-      mostrarVistaLogin();
-    }
-
-    function entrarModoDemo() {
-      modoDemo = true;
-      tipoAlmacen = 'demo';
-      estadoConexion = 'demo';
-      errorConexion = null;
-      cuentaIG = { username: 'casagaviotaac', name: 'Casa Gaviota (Ejemplo)' };
-      postsCuenta = JSON.parse(JSON.stringify(DEMO_POSTS));
-      pagingIG = { nextCursor: null, hayMas: false };
-      dinamicas = DEMO_STORAGE.leer();
-      if (!dinamicas.length) {
-        dinamicas = JSON.parse(JSON.stringify(DEMO_DINAMICAS));
-        DEMO_STORAGE.escribir(dinamicas);
-      }
-      $('igVistaLogin').classList.add('ig-hidden');
-      $('igAppWrap').classList.remove('ig-hidden');
-      renderConnBar();
-      irAPublicaciones();
-    }
-
-    async function cargarDinamicasReales() {
-      try {
-        dinamicas = await DATA_ADAPTER.listarDinamicas();
-        renderConnBar();
-        renderFeed();
-        renderStats();
-        renderLista();
-      } catch (err) {
-        mostrarAlerta(err.message || 'No se pudieron cargar las dinámicas.', false);
-      }
-    }
-
-    // ─── Carga REAL de publicaciones desde Instagram (/api/admin/instagram/posts) ───
-    async function cargarPostsReales({ refresh = false, append = false } = {}) {
-      if (modoDemo) {
-        renderConnBar();
-        renderFeed();
-        return;
       }
 
-      estadoConexion = 'loading';
-      errorConexion = null;
-      if (!append) {
-        $('igFeedLoading').classList.remove('ig-hidden');
-        $('igFeedGrid').innerHTML = '';
+      async function cargarDinamicasReales() {
+        try {
+          dinamicas = await DATA_ADAPTER.listarDinamicas();
+          renderConnBar();
+          renderFeed();
+          renderStats();
+          renderLista();
+        } catch (err) {
+          mostrarAlerta(err.message || 'No se pudieron cargar las dinámicas.', false);
+        }
       }
-      const btnRef = $('igBtnRefrescarFeed');
-      if (btnRef) { btnRef.disabled = true; btnRef.textContent = 'Consultando IG...'; }
-      renderConnBar();
 
-      try {
-        const after = append ? (pagingIG.nextCursor || '') : '';
-        const { ok, data } = await DATA_ADAPTER.listarPostsReales({ after, refresh });
-
-        if (!ok || !data.success) {
-          estadoConexion = 'error';
-          errorConexion = {
-            error: data.error || 'No se pudieron obtener las publicaciones de Instagram.',
-            codigo: data.codigo || 'ERROR',
-            detalleMeta: data.detalleMeta || '',
-          };
-          if (!append) postsCuenta = [];
+      // ─── Carga REAL de publicaciones desde Instagram (/api/admin/instagram/posts) ───
+      async function cargarPostsReales({ refresh = false, append = false } = {}) {
+        if (modoDemo) {
           renderConnBar();
           renderFeed();
           return;
         }
 
-        estadoConexion = 'live';
-        if (data.cuenta) cuentaIG = data.cuenta;
-        const nuevos = Array.isArray(data.posts) ? data.posts : [];
-        postsCuenta = append ? [...postsCuenta, ...nuevos] : nuevos;
-        pagingIG = data.paging || { nextCursor: null, hayMas: false };
+        estadoConexion = 'loading';
+        errorConexion = null;
+        if (!append) {
+          $('igFeedLoading').classList.remove('ig-hidden');
+          $('igFeedGrid').innerHTML = '';
+        }
+        const btnRef = $('igBtnRefrescarFeed');
+        if (btnRef) { btnRef.disabled = true; btnRef.textContent = 'Consultando IG...'; }
+        renderConnBar();
 
-        renderConnBar();
-        renderFeed();
-        renderLista();
-        if (refresh) mostrarAlerta(`Se actualizaron ${postsCuenta.length} publicación(es) desde Instagram.`);
-      } catch (err) {
-        estadoConexion = 'error';
-        errorConexion = { error: err.message || 'Error de conexión con el servidor.', codigo: 'RED' };
-        renderConnBar();
-        renderFeed();
-      } finally {
-        $('igFeedLoading').classList.add('ig-hidden');
-        if (btnRef) { btnRef.disabled = false; btnRef.textContent = '↻ Actualizar desde IG'; }
+        try {
+          const after = append ? (pagingIG.nextCursor || '') : '';
+          const { ok, data } = await DATA_ADAPTER.listarPostsReales({ after, refresh });
+
+          if (!ok || !data.success) {
+            estadoConexion = 'error';
+            errorConexion = {
+              error: data.error || 'No se pudieron obtener las publicaciones de Instagram.',
+              codigo: data.codigo || 'ERROR',
+              detalleMeta: data.detalleMeta || '',
+            };
+            if (!append) postsCuenta = [];
+            renderConnBar();
+            renderFeed();
+            return;
+          }
+
+          estadoConexion = 'live';
+          if (data.cuenta) cuentaIG = data.cuenta;
+          const nuevos = Array.isArray(data.posts) ? data.posts : [];
+          postsCuenta = append ? [...postsCuenta, ...nuevos] : nuevos;
+          pagingIG = data.paging || { nextCursor: null, hayMas: false };
+
+          renderConnBar();
+          renderFeed();
+          renderLista();
+          if (refresh) mostrarAlerta(`Se actualizaron ${postsCuenta.length} publicación(es) desde Instagram.`);
+        } catch (err) {
+          estadoConexion = 'error';
+          errorConexion = { error: err.message || 'Error de conexión con el servidor.', codigo: 'RED' };
+          renderConnBar();
+          renderFeed();
+        } finally {
+          $('igFeedLoading').classList.add('ig-hidden');
+          if (btnRef) { btnRef.disabled = false; btnRef.textContent = '↻ Actualizar desde IG'; }
+        }
       }
-    }
 
-    async function cargarMasPosts() {
-      if (!pagingIG.nextCursor) return;
-      const btn = $('igFeedMoreBtn');
-      btn.disabled = true;
-      btn.textContent = 'Cargando más...';
-      await cargarPostsReales({ append: true });
-      btn.disabled = false;
-      btn.textContent = 'Cargar más publicaciones de Instagram';
-    }
+      async function cargarMasPosts() {
+        if (!pagingIG.nextCursor) return;
+        const btn = $('igFeedMoreBtn');
+        btn.disabled = true;
+        btn.textContent = 'Cargando más...';
+        await cargarPostsReales({ append: true });
+        btn.disabled = false;
+        btn.textContent = 'Cargar más publicaciones de Instagram';
+      }
 
-    function renderConnBar() {
-      const bar = $('igConnBar');
-      const handle = cuentaIG?.username ? `@${cuentaIG.username}` : 'Cuenta de Instagram';
-      $('igSimHandleTop').textContent = cuentaIG?.username ? `@${cuentaIG.username}` : '@casagaviotaac';
-      $('igSimHandlePost').textContent = cuentaIG?.username || 'casagaviotaac';
+      function renderConnBar() {
+        const bar = $('igConnBar');
+        const handle = cuentaIG?.username ? `@${cuentaIG.username}` : 'Cuenta de Instagram';
+        $('igSimHandleTop').textContent = cuentaIG?.username ? `@${cuentaIG.username}` : '@casagaviotaac';
+        $('igSimHandlePost').textContent = cuentaIG?.username || 'casagaviotaac';
 
-      if (estadoConexion === 'live') {
-        const avatar = cuentaIG?.profilePictureUrl
-          ? `<img class="ig-conn-avatar" src="${esc(cuentaIG.profilePictureUrl)}" alt="" onerror="this.remove()">`
-          : '';
-        bar.className = 'ig-conn-bar live';
-        bar.innerHTML = `
+        if (estadoConexion === 'live') {
+          const avatar = cuentaIG?.profilePictureUrl
+            ? `<img class="ig-conn-avatar" src="${esc(cuentaIG.profilePictureUrl)}" alt="" onerror="this.remove()">`
+            : '';
+          bar.className = 'ig-conn-bar live';
+          bar.innerHTML = `
           <div class="ig-conn-info">
             ${avatar}
             <div>
@@ -1975,12 +2856,12 @@
             <span style="font-size:0.78rem; opacity:0.95; font-weight:600;">${tipoAlmacen === 'mongo' ? '🗄️ Guardado en MongoDB Atlas' : '📁 Archivo local del servidor'}</span>
           </div>
         `;
-      } else if (estadoConexion === 'loading') {
-        bar.className = 'ig-conn-bar';
-        bar.innerHTML = `<div class="ig-conn-info"><strong>Conectando con Instagram…</strong> Consultando publicaciones recientes de tu cuenta.</div>`;
-      } else if (estadoConexion === 'demo') {
-        bar.className = 'ig-conn-bar demo';
-        bar.innerHTML = `
+        } else if (estadoConexion === 'loading') {
+          bar.className = 'ig-conn-bar';
+          bar.innerHTML = `<div class="ig-conn-info"><strong>Conectando con Instagram…</strong> Consultando publicaciones recientes de tu cuenta.</div>`;
+        } else if (estadoConexion === 'demo') {
+          bar.className = 'ig-conn-bar demo';
+          bar.innerHTML = `
           <div class="ig-conn-info">
             <div><strong>Modo demostración:</strong> viendo publicaciones de ejemplo (sin conexión a Meta).</div>
           </div>
@@ -1988,9 +2869,9 @@
             <button type="button" class="ig-btn secondary sm" onclick="IG_DINAMICAS.intentarConectarReal()">Conectar cuenta real</button>
           </div>
         `;
-      } else if (estadoConexion === 'error') {
-        bar.className = 'ig-conn-bar error';
-        bar.innerHTML = `
+        } else if (estadoConexion === 'error') {
+          bar.className = 'ig-conn-bar error';
+          bar.innerHTML = `
           <div class="ig-conn-info">
             <div>
               <strong>No se pudieron cargar las publicaciones reales de Instagram:</strong>
@@ -2003,77 +2884,77 @@
             <button type="button" class="ig-btn secondary sm" onclick="IG_DINAMICAS.entrarModoDemo()">Usar ejemplos</button>
           </div>
         `;
+        }
       }
-    }
 
-    function intentarConectarReal() {
-      modoDemo = false;
-      if (sesion?.token) {
-        Promise.all([cargarDinamicasReales(), cargarPostsReales({ refresh: true })]);
-      } else {
-        mostrarVistaLogin();
+      function intentarConectarReal() {
+        modoDemo = false;
+        if (sesion?.token) {
+          Promise.all([cargarDinamicasReales(), cargarPostsReales({ refresh: true })]);
+        } else {
+          mostrarVistaLogin();
+        }
       }
-    }
 
-    // ─── Navegación entre vistas ───
-    function marcarNav(idActivo) {
-      ['navPublicaciones', 'navListado', 'navNueva'].forEach((id) => {
-        const el = $(id);
-        if (el) el.classList.toggle('active', id === idActivo);
-      });
-    }
+      // ─── Navegación entre vistas ───
+      function marcarNav(idActivo) {
+        ['navPublicaciones', 'navListado', 'navNueva'].forEach((id) => {
+          const el = $(id);
+          if (el) el.classList.toggle('active', id === idActivo);
+        });
+      }
 
-    function irAPublicaciones() {
-      vistaPreviaAEditor = 'publicaciones';
-      $('igVistaEditor').classList.add('ig-hidden');
-      $('igVistaLista').classList.add('ig-hidden');
-      $('igVistaPublicaciones').classList.remove('ig-hidden');
-      marcarNav('navPublicaciones');
-      renderFeed();
-    }
+      function irAPublicaciones() {
+        vistaPreviaAEditor = 'publicaciones';
+        $('igVistaEditor').classList.add('ig-hidden');
+        $('igVistaLista').classList.add('ig-hidden');
+        $('igVistaPublicaciones').classList.remove('ig-hidden');
+        marcarNav('navPublicaciones');
+        renderFeed();
+      }
 
-    function irAListado() {
-      vistaPreviaAEditor = 'lista';
-      $('igVistaEditor').classList.add('ig-hidden');
-      $('igVistaPublicaciones').classList.add('ig-hidden');
-      $('igVistaLista').classList.remove('ig-hidden');
-      marcarNav('navListado');
-      renderStats();
-      renderLista();
-    }
+      function irAListado() {
+        vistaPreviaAEditor = 'lista';
+        $('igVistaEditor').classList.add('ig-hidden');
+        $('igVistaPublicaciones').classList.add('ig-hidden');
+        $('igVistaLista').classList.remove('ig-hidden');
+        marcarNav('navListado');
+        renderStats();
+        renderLista();
+      }
 
-    function volverDesdeEditor() {
-      if (vistaPreviaAEditor === 'publicaciones') irAPublicaciones();
-      else irAListado();
-    }
+      function volverDesdeEditor() {
+        if (vistaPreviaAEditor === 'publicaciones') irAPublicaciones();
+        else irAListado();
+      }
 
-    // ─── Render de Galería de Publicaciones Reales ───
-    function filtrarFeed(tipo, btn) {
-      filtroFeed = tipo;
-      document.querySelectorAll('[data-feed-filtro]').forEach((b) => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      renderFeed();
-    }
+      // ─── Render de Galería de Publicaciones Reales ───
+      function filtrarFeed(tipo, btn) {
+        filtroFeed = tipo;
+        document.querySelectorAll('[data-feed-filtro]').forEach((b) => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        renderFeed();
+      }
 
-    function renderFeed() {
-      const grid = $('igFeedGrid');
-      const moreWrap = $('igFeedMoreWrap');
-      if (estadoConexion === 'loading') return;
+      function renderFeed() {
+        const grid = $('igFeedGrid');
+        const moreWrap = $('igFeedMoreWrap');
+        if (estadoConexion === 'loading') return;
 
-      const q = norm($('igFeedBusqueda')?.value || '');
-      const filtrados = postsCuenta.filter((p) => {
-        const din = dinamicaDePost(p.id);
-        if (filtroFeed === 'con' && !din) return false;
-        if (filtroFeed === 'sin' && din) return false;
-        if (!q) return true;
-        const txt = norm(`${p.tituloCorto} ${p.caption} ${din ? din.nombre + ' ' + (din.palabrasClave || []).join(' ') : ''}`);
-        return txt.includes(q);
-      });
+        const q = norm($('igFeedBusqueda')?.value || '');
+        const filtrados = postsCuenta.filter((p) => {
+          const din = dinamicaDePost(p.id);
+          if (filtroFeed === 'con' && !din) return false;
+          if (filtroFeed === 'sin' && din) return false;
+          if (!q) return true;
+          const txt = norm(`${p.tituloCorto} ${p.caption} ${din ? din.nombre + ' ' + (din.palabrasClave || []).join(' ') : ''}`);
+          return txt.includes(q);
+        });
 
-      moreWrap.classList.toggle('ig-hidden', !pagingIG.hayMas || estadoConexion !== 'live');
+        moreWrap.classList.toggle('ig-hidden', !pagingIG.hayMas || estadoConexion !== 'live');
 
-      if (!postsCuenta.length) {
-        grid.innerHTML = `
+        if (!postsCuenta.length) {
+          grid.innerHTML = `
           <div class="ig-empty" style="grid-column:1/-1;">
             <h3>${estadoConexion === 'error' ? 'Sin conexión con Instagram todavía' : 'No se encontraron publicaciones'}</h3>
             <p>${estadoConexion === 'error'
@@ -2085,38 +2966,41 @@
             </div>
           </div>
         `;
-        return;
-      }
+          return;
+        }
 
-      if (!filtrados.length) {
-        grid.innerHTML = `
+        if (!filtrados.length) {
+          grid.innerHTML = `
           <div class="ig-empty" style="grid-column:1/-1;">
             <h3>Ninguna publicación coincide con este filtro</h3>
             <p>Prueba cambiando a "Todas" o limpiando el buscador.</p>
           </div>
         `;
-        return;
-      }
+          return;
+        }
 
-      grid.innerHTML = filtrados.map((p) => {
-        const din = dinamicaDePost(p.id);
-        const statusPill = din
-          ? (din.activa
-              ? '<span class="ig-thumb-status on">● Dinámica activa</span>'
-              : '<span class="ig-thumb-status paused">Pausada</span>')
-          : '<span class="ig-thumb-status none">Sin dinámica</span>';
+        grid.innerHTML = filtrados.map((p) => {
+          const din = dinamicaDePost(p.id);
+          const expirada = din ? estaExpiradaDin(din) : false;
+          const statusPill = din
+            ? (!din.activa
+              ? '<span class="ig-thumb-status paused">Pausada</span>'
+              : expirada
+                ? '<span class="ig-thumb-status expired">Expirada</span>'
+                : '<span class="ig-thumb-status on">● Dinámica activa</span>')
+            : '<span class="ig-thumb-status none">Sin dinámica</span>';
 
-        const kwsHtml = din
-          ? `<div class="ig-chips" style="margin-bottom:0;">
+          const kwsHtml = din
+            ? `<div class="ig-chips" style="margin-bottom:0;">
               ${din.modoCoincidencia === 'cualquiera'
-                ? '<span class="ig-kw">Cualquier comentario</span>'
-                : (din.palabrasClave || []).map((k) => `<span class="ig-kw"># ${esc(k)}</span>`).join('')}
+              ? '<span class="ig-kw">Cualquier comentario</span>'
+              : (din.palabrasClave || []).map((k) => `<span class="ig-kw"># ${esc(k)}</span>`).join('')}
               ${din.pedirSeguir ? '<span class="ig-badge follow">🔒 Seguidor</span>' : ''}
             </div>`
-          : '';
+            : '';
 
-        const footerHtml = din
-          ? `
+          const footerHtml = din
+            ? `
             <label class="ig-switch-wrap" title="Activar o pausar dinámica">
               <span class="ig-switch">
                 <input type="checkbox" ${din.activa ? 'checked' : ''} onchange="IG_DINAMICAS.toggleEstado('${esc(din.id)}', this.checked)">
@@ -2126,12 +3010,12 @@
             </label>
             <button type="button" class="ig-btn secondary sm" onclick="IG_DINAMICAS.abrirFormulario('${esc(din.id)}')">Editar dinámica</button>
           `
-          : `
+            : `
             <span style="font-size:0.78rem; color:var(--text-muted);">Sin automatización</span>
             <button type="button" class="ig-btn primary sm" onclick="IG_DINAMICAS.abrirFormularioParaPost('${esc(p.id)}')">+ Activar dinámica</button>
           `;
 
-        return `
+          return `
           <article class="ig-feed-card ${din?.activa ? 'has-active' : ''}">
             <div class="ig-media-box ig-feed-cover" style="background:${p.gradient}">
               ${renderMediaInner(p, statusPill)}
@@ -2147,87 +3031,116 @@
             </div>
           </article>
         `;
-      }).join('');
-    }
-
-    // ─── Editor ───
-    function abrirFormularioParaPost(mediaId) {
-      const existente = dinamicaDePost(mediaId);
-      if (existente) {
-        abrirFormulario(existente.id);
-        return;
-      }
-      abrirFormulario(null, false, mediaId);
-    }
-
-    function abrirFormulario(id = null, duplicar = false, mediaIdPreseleccionado = null) {
-      const d = id ? dinamicas.find((x) => x.id === id) : null;
-      $('igVistaLista').classList.add('ig-hidden');
-      $('igVistaPublicaciones').classList.add('ig-hidden');
-      $('igVistaEditor').classList.remove('ig-hidden');
-      marcarNav('navNueva');
-
-      $('igId').value = d && !duplicar ? d.id : '';
-      $('igEditorKicker').textContent = d ? (duplicar ? 'Duplicar dinámica' : 'Editando dinámica') : 'Nueva dinámica';
-      $('igEditorTitulo').textContent = d ? (duplicar ? 'Duplicar dinámica' : 'Editar dinámica') : 'Crear nueva dinámica';
-
-      if (mediaIdPreseleccionado) {
-        postSeleccionadoId = mediaIdPreseleccionado;
-      } else if (d) {
-        postSeleccionadoId = d.mediaId;
-      } else {
-        postSeleccionadoId = postsCuenta[0]?.id || '*';
+        }).join('');
       }
 
-      const postSel = obtenerPost(postSeleccionadoId, d?.mediaInfo);
-      $('igNombre').value = d
-        ? (duplicar ? d.nombre + ' (copia)' : d.nombre)
-        : (mediaIdPreseleccionado && postSel.id !== '*' ? postSel.tituloCorto : '');
-      $('igActiva').checked = d ? d.activa : true;
-      $('igExpira').value = d?.expiraEn || '';
-      $('igModo').value = d?.modoCoincidencia || 'contiene';
-      $('igPalabras').value = d ? (d.palabrasClave || []).join(', ') : 'gaviota';
+      // ─── Editor ───
+      function abrirFormularioParaPost(mediaId) {
+        const existente = dinamicaDePost(mediaId);
+        if (existente) {
+          abrirFormulario(existente.id);
+          return;
+        }
+        abrirFormulario(null, false, mediaId);
+      }
 
-      $('igRespuestasList').innerHTML = '';
-      const respuestas = d?.respuestasComentario?.length ? d.respuestasComentario : [
-        '¡Listo! Te envié la info por DM 💙 Si aún no nos sigues, revisa tu carpeta de Solicitudes.',
-        '¡Enviado! Chécalo en tus mensajes privados ✨',
-      ];
-      respuestas.forEach((r) => agregarRespuesta(r, false));
+      function abrirFormulario(id = null, duplicar = false, mediaIdPreseleccionado = null) {
+        const d = id ? dinamicas.find((x) => x.id === id) : null;
+        $('igVistaLista').classList.add('ig-hidden');
+        $('igVistaPublicaciones').classList.add('ig-hidden');
+        $('igVistaEditor').classList.remove('ig-hidden');
+        marcarNav('navNueva');
 
-      $('igPedirSeguir').checked = d ? Boolean(d.pedirSeguir) : true;
-      $('igMsgInicial').value = d?.mensajeInicialDM || '¡Hola! 💙 Gracias por comentar. Toca el botón de abajo para enviarte el enlace:';
-      $('igBtnInicial').value = d?.textoBotonInicial || 'Quiero la info 💙';
-      $('igMsgNoSigue').value = d?.mensajeNoSigue || '¡Casi listo! Antes de enviarte el enlace, síguenos en @casagaviotaac y toca el botón para verificar 💜';
-      $('igBtnReintentar').value = d?.textoBotonReintentar || 'Ya los sigo ✅';
-      $('igMsgEntrega').value = d?.mensajeEntrega || '¡Gracias por escribirnos! 💙 Aquí tienes toda la información que solicitaste:';
+        $('igId').value = d && !duplicar ? d.id : '';
+        $('igEditorKicker').textContent = d ? (duplicar ? 'Duplicar dinámica' : 'Editando dinámica') : 'Nueva dinámica';
+        $('igEditorTitulo').textContent = d ? (duplicar ? 'Duplicar dinámica' : 'Editar dinámica') : 'Crear nueva dinámica';
 
-      $('igEnlacesList').innerHTML = '';
-      const enlaces = d?.enlaces?.length ? d.enlaces : [{ texto: 'Ver información', url: 'https://casagaviota.org.mx' }];
-      enlaces.forEach((e) => agregarEnlace(e.texto, e.url, false));
+        if (mediaIdPreseleccionado) {
+          postSeleccionadoId = mediaIdPreseleccionado;
+        } else if (d) {
+          postSeleccionadoId = d.mediaId;
+        } else {
+          postSeleccionadoId = postsCuenta[0]?.id || '*';
+        }
 
-      alCambiarModo();
-      toggleFollowGate();
-      renderPostSeleccionado();
-      actualizarChipsPalabras();
+        const postSel = obtenerPost(postSeleccionadoId, d?.mediaInfo);
+        $('igNombre').value = d
+          ? (duplicar ? d.nombre + ' (copia)' : d.nombre)
+          : (mediaIdPreseleccionado && postSel.id !== '*' ? postSel.tituloCorto : '');
+        $('igActiva').checked = d ? d.activa : true;
+        $('igExpira').value = d?.expiraEn || '';
+        $('igExpiraHora').value = d?.expiraHora || '';
+        $('igModo').value = d?.modoCoincidencia || 'contiene';
+        $('igPalabras').value = d ? (d.palabrasClave || []).join(', ') : 'gaviota';
 
-      const primeraKw = leerPalabras()[0] || 'Gaviota';
-      $('igSimCommentInput').value = primeraKw.charAt(0).toUpperCase() + primeraKw.slice(1) + '!!';
-      simDmStep = 'initial';
-      simUserFollows = false;
-      cambiarTabPreview('comentario');
-      actualizarPreview();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+        $('igRespuestasList').innerHTML = '';
+        const respuestas = d?.respuestasComentario?.length ? d.respuestasComentario : [
+          '¡Listo! Te envié la info por DM 💙 Si aún no nos sigues, revisa tu carpeta de Solicitudes.',
+          '¡Enviado! Chécalo en tus mensajes privados ✨',
+        ];
+        respuestas.forEach((r) => agregarRespuesta(r, false));
 
-    // ─── Render de estadísticas y listado de dinámicas ───
-    function renderStats() {
-      const activas = dinamicas.filter((d) => d.activa).length;
-      const pausadas = dinamicas.length - activas;
-      const postsConDin = postsCuenta.filter((p) => Boolean(dinamicaDePost(p.id))).length;
-      const totalPosts = postsCuenta.length;
+        $('igPedirSeguir').checked = d ? Boolean(d.pedirSeguir) : true;
+        $('igMsgInicial').value = d?.mensajeInicialDM || '¡Hola! 💙 Gracias por comentar. Toca el botón de abajo para enviarte el enlace:';
+        $('igBtnInicial').value = d?.textoBotonInicial || 'Quiero la info 💙';
+        $('igMaxReintentos').value = String(Number.isInteger(d?.maxReintentosSeguir) ? d.maxReintentosSeguir : 3);
+        $('igMsgNoSigue').value = d?.mensajeNoSigue || '¡Casi listo! Antes de enviarte el enlace, síguenos en @casagaviota y toca el botón para verificar 💜';
+        $('igMostrarBotonPerfil').checked = d ? d.mostrarBotonPerfil !== false : true;
+        $('igBtnPerfil').value = d?.textoBotonPerfil || 'Ir al perfil 💜';
+        $('igBtnReintentar').value = d?.textoBotonReintentar || 'Ya los sigo ✅';
+        $('igMsgEntrega').value = d?.mensajeEntrega || '¡Gracias por seguirnos! 💙 Aquí tienes toda la información que solicitaste:';
 
-      $('igStats').innerHTML = `
+        $('igEnlacesList').innerHTML = '';
+        const enlaces = d?.enlaces?.length ? d.enlaces : [{ texto: 'Ver información', url: 'https://casagaviota.org.mx' }];
+        enlaces.forEach((e) => agregarEnlace(e.texto, e.url, false, 'igEnlacesList'));
+
+        // Paso 7: Podcast (prellenado con enlaces reales de Casa Gaviota, apagado por defecto en dinámicas nuevas)
+        $('igPodcastActivo').checked = Boolean(d?.podcastActivo);
+        $('igMsgPodcast').value = d?.mensajePodcast || DEFAULT_PODCAST_MSG;
+        $('igEnlacesPodcastList').innerHTML = '';
+        const enlacesPod = d
+          ? (d.enlacesPodcast || [])
+          : DEFAULT_PODCAST_LINKS;
+        (enlacesPod.length ? enlacesPod : (!d?.podcastActivo ? DEFAULT_PODCAST_LINKS : [])).forEach((e) =>
+          agregarEnlace(e.texto, e.url, false, 'igEnlacesPodcastList')
+        );
+
+        // Paso 8: Mensaje extra libre (vacío por defecto; si queda vacío no afecta en nada)
+        $('igMsgExtra').value = d?.mensajeExtra || '';
+        $('igEnlacesExtraList').innerHTML = '';
+        (d?.enlacesExtra || []).forEach((e) => agregarEnlace(e.texto, e.url, false, 'igEnlacesExtraList'));
+
+        // Cerrar paneles de ayuda (i) al abrir el formulario
+        ['igInfoPaso2', 'igInfoPaso5', 'igInfoPaso7', 'igInfoPaso8'].forEach((infoId) => {
+          const box = $(infoId);
+          if (box) box.classList.add('ig-hidden');
+        });
+        document.querySelectorAll('.ig-info-btn.open').forEach((b) => b.classList.remove('open'));
+
+        alCambiarModo();
+        toggleFollowGate();
+        togglePodcast();
+        renderPostSeleccionado();
+        actualizarChipsPalabras();
+
+        const primeraKw = leerPalabras()[0] || 'Gaviota';
+        $('igSimCommentInput').value = primeraKw.charAt(0).toUpperCase() + primeraKw.slice(1) + '!!';
+        simDmStep = 'initial';
+        simIntentos = 0;
+        simUserFollows = false;
+        cambiarTabPreview('comentario');
+        actualizarPreview();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // ─── Render de estadísticas y listado de dinámicas ───
+      function renderStats() {
+        const activas = dinamicas.filter((d) => d.activa).length;
+        const pausadas = dinamicas.length - activas;
+        const postsConDin = postsCuenta.filter((p) => Boolean(dinamicaDePost(p.id))).length;
+        const totalPosts = postsCuenta.length;
+
+        $('igStats').innerHTML = `
         <div class="ig-stat">
           <div class="ig-stat-lbl">Dinámicas activas</div>
           <div class="ig-stat-num teal">${activas}</div>
@@ -2249,50 +3162,59 @@
           <div class="ig-stat-sub">De ${totalPosts} recientes</div>
         </div>
       `;
-    }
+      }
 
-    function filtrar(tipo, btn) {
-      filtroLista = tipo;
-      document.querySelectorAll('[data-filtro]').forEach((b) => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      renderLista();
-    }
+      function filtrar(tipo, btn) {
+        filtroLista = tipo;
+        document.querySelectorAll('[data-filtro]').forEach((b) => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        renderLista();
+      }
 
-    function renderLista() {
-      const q = norm($('igBusqueda')?.value || '');
-      const filtradas = dinamicas.filter((d) => {
-        if (filtroLista === 'activas' && !d.activa) return false;
-        if (filtroLista === 'pausadas' && d.activa) return false;
-        if (!q) return true;
-        const post = obtenerPost(d.mediaId, d.mediaInfo);
-        const texto = norm(`${d.nombre} ${(d.palabrasClave || []).join(' ')} ${post.tituloCorto}`);
-        return texto.includes(q);
-      });
+      function renderLista() {
+        const q = norm($('igBusqueda')?.value || '');
+        const filtradas = dinamicas.filter((d) => {
+          if (filtroLista === 'activas' && !d.activa) return false;
+          if (filtroLista === 'pausadas' && d.activa) return false;
+          if (!q) return true;
+          const post = obtenerPost(d.mediaId, d.mediaInfo);
+          const texto = norm(`${d.nombre} ${(d.palabrasClave || []).join(' ')} ${post.tituloCorto}`);
+          return texto.includes(q);
+        });
 
-      if (!filtradas.length) {
-        $('igLista').innerHTML = `
+        if (!filtradas.length) {
+          $('igLista').innerHTML = `
           <div class="ig-empty">
             <h3>No hay dinámicas para mostrar</h3>
             <p>${dinamicas.length ? 'Prueba cambiando el filtro o el texto de búsqueda.' : 'Entra a "Publicaciones de IG" y elige un post para crear tu primera dinámica.'}</p>
             <button type="button" class="ig-btn primary" onclick="IG_DINAMICAS.irAPublicaciones()">📸 Elegir una publicación</button>
           </div>
         `;
-        return;
-      }
+          return;
+        }
 
-      $('igLista').innerHTML = filtradas.map((d) => {
-        const post = obtenerPost(d.mediaId, d.mediaInfo);
-        const kws = d.modoCoincidencia === 'cualquiera'
-          ? '<span class="ig-kw">Cualquier comentario</span>'
-          : (d.palabrasClave || []).map((k) => `<span class="ig-kw"># ${esc(k)}</span>`).join('');
-        const badges = [
-          d.activa ? '<span class="ig-badge on">● Activa</span>' : '<span class="ig-badge off">Pausada</span>',
-          d.pedirSeguir ? '<span class="ig-badge follow">🔒 Verifica seguidor</span>' : '',
-          d.mediaId === '*' ? '<span class="ig-badge global">🌐 Global</span>' : '',
-        ].join('');
+        $('igLista').innerHTML = filtradas.map((d) => {
+          const post = obtenerPost(d.mediaId, d.mediaInfo);
+          const expirada = estaExpiradaDin(d);
+          const kws = d.modoCoincidencia === 'cualquiera'
+            ? '<span class="ig-kw">Cualquier comentario</span>'
+            : (d.palabrasClave || []).map((k) => `<span class="ig-kw"># ${esc(k)}</span>`).join('');
+          const badges = [
+            !d.activa
+              ? '<span class="ig-badge off">Pausada</span>'
+              : expirada
+                ? '<span class="ig-badge expired">⏰ Expirada</span>'
+                : '<span class="ig-badge on">● Activa</span>',
+            d.pedirSeguir
+              ? `<span class="ig-badge follow">🔒 ${d.maxReintentosSeguir === 0 ? 'Seguidor estricto' : 'Verifica seguidor'}</span>`
+              : '',
+            d.podcastActivo ? '<span class="ig-badge on">🎙️ +Podcast</span>' : '',
+            (d.mensajeExtra || (d.enlacesExtra || []).length) ? '<span class="ig-badge global">✨ +Extra</span>' : '',
+            d.mediaId === '*' ? '<span class="ig-badge global">🌐 Global</span>' : '',
+          ].join('');
 
-        return `
-          <article class="ig-item ${d.activa ? '' : 'paused'}">
+          return `
+          <article class="ig-item ${d.activa && !expirada ? '' : 'paused'}">
             <div class="ig-media-box ig-thumb" style="background:${post.gradient}">
               ${renderMediaInner(post)}
             </div>
@@ -2309,7 +3231,7 @@
                 <span>📩 <strong>${d.stats?.entregas || 0}</strong> entregas</span>
                 <span>🔗 <strong>${(d.enlaces || []).length}</strong> enlace(s)</span>
                 ${post.fecha ? `<span>📸 ${esc(post.fecha)}</span>` : ''}
-                ${d.expiraEn ? `<span>📅 Expira: <strong>${esc(d.expiraEn)}</strong></span>` : ''}
+                ${d.expiraEn ? `<span>📅 Expira: <strong>${esc(formatearExpira(d))}</strong></span>` : ''}
               </div>
             </div>
 
@@ -2328,45 +3250,45 @@
             </div>
           </article>
         `;
-      }).join('');
-    }
-
-    async function toggleEstado(id, activa) {
-      try {
-        await DATA_ADAPTER.cambiarEstado(id, activa);
-        dinamicas = await DATA_ADAPTER.listarDinamicas();
-        renderStats();
-        renderLista();
-        renderFeed();
-        mostrarAlerta(activa ? 'Dinámica activada.' : 'Dinámica pausada.');
-      } catch (err) {
-        renderLista();
-        renderFeed();
-        mostrarAlerta(err.message || 'No se pudo cambiar el estado.', false);
+        }).join('');
       }
-    }
 
-    async function eliminar(id) {
-      const d = dinamicas.find((x) => x.id === id);
-      if (!d) return;
-      if (!confirm(`¿Eliminar la dinámica "${d.nombre}"?`)) return;
-      try {
-        await DATA_ADAPTER.eliminarDinamica(id);
-        dinamicas = await DATA_ADAPTER.listarDinamicas();
-        renderStats();
-        renderLista();
-        renderFeed();
-        mostrarAlerta('Dinámica eliminada.');
-      } catch (err) {
-        mostrarAlerta(err.message || 'No se pudo eliminar la dinámica.', false);
+      async function toggleEstado(id, activa) {
+        try {
+          await DATA_ADAPTER.cambiarEstado(id, activa);
+          dinamicas = await DATA_ADAPTER.listarDinamicas();
+          renderStats();
+          renderLista();
+          renderFeed();
+          mostrarAlerta(activa ? 'Dinámica activada.' : 'Dinámica pausada.');
+        } catch (err) {
+          renderLista();
+          renderFeed();
+          mostrarAlerta(err.message || 'No se pudo cambiar el estado.', false);
+        }
       }
-    }
 
-    // ─── Controles del formulario ───
-    function renderPostSeleccionado() {
-      const d = $('igId').value ? dinamicas.find((x) => x.id === $('igId').value) : null;
-      const post = obtenerPost(postSeleccionadoId, d?.mediaInfo);
-      $('igPostSeleccionadoBox').innerHTML = `
+      async function eliminar(id) {
+        const d = dinamicas.find((x) => x.id === id);
+        if (!d) return;
+        if (!confirm(`¿Eliminar la dinámica "${d.nombre}"?`)) return;
+        try {
+          await DATA_ADAPTER.eliminarDinamica(id);
+          dinamicas = await DATA_ADAPTER.listarDinamicas();
+          renderStats();
+          renderLista();
+          renderFeed();
+          mostrarAlerta('Dinámica eliminada.');
+        } catch (err) {
+          mostrarAlerta(err.message || 'No se pudo eliminar la dinámica.', false);
+        }
+      }
+
+      // ─── Controles del formulario ───
+      function renderPostSeleccionado() {
+        const d = $('igId').value ? dinamicas.find((x) => x.id === $('igId').value) : null;
+        const post = obtenerPost(postSeleccionadoId, d?.mediaInfo);
+        $('igPostSeleccionadoBox').innerHTML = `
         <div class="ig-selected-post">
           <div class="ig-media-box ig-thumb" style="background:${post.gradient}">
             ${renderMediaInner(post)}
@@ -2378,14 +3300,14 @@
           </div>
         </div>
       `;
-    }
+      }
 
-    function abrirSelectorPosts() {
-      $('igModalPostsSub').textContent = estadoConexion === 'live'
-        ? `Publicaciones reales de @${cuentaIG?.username || 'tu cuenta'} (${postsCuenta.length} cargadas).`
-        : 'Publicaciones de ejemplo (modo demostración).';
+      function abrirSelectorPosts() {
+        $('igModalPostsSub').textContent = estadoConexion === 'live'
+          ? `Publicaciones reales de @${cuentaIG?.username || 'tu cuenta'} (${postsCuenta.length} cargadas).`
+          : 'Publicaciones de ejemplo (modo demostración).';
 
-      $('igPostsGrid').innerHTML = todosLosPosts().map((p) => `
+        $('igPostsGrid').innerHTML = todosLosPosts().map((p) => `
         <button type="button" class="ig-post-card ${p.id === postSeleccionadoId ? 'selected' : ''}" onclick="IG_DINAMICAS.seleccionarPost('${esc(p.id)}')">
           <div class="ig-media-box ig-post-art" style="background:${p.gradient}">
             ${renderMediaInner(p)}
@@ -2396,227 +3318,271 @@
           </div>
         </button>
       `).join('');
-      $('igPostsModal').classList.remove('ig-hidden');
-    }
-
-    function cerrarSelectorPosts() {
-      $('igPostsModal').classList.add('ig-hidden');
-    }
-
-    function seleccionarPost(id) {
-      postSeleccionadoId = id;
-      renderPostSeleccionado();
-      cerrarSelectorPosts();
-      actualizarPreview();
-    }
-
-    async function refrescarPostsDesdeModal() {
-      const btn = $('igRefreshPostsBtn');
-      btn.textContent = 'Actualizando...';
-      btn.disabled = true;
-      await cargarPostsReales({ refresh: true });
-      btn.textContent = '↻ Actualizar';
-      btn.disabled = false;
-      abrirSelectorPosts();
-    }
-
-    function alCambiarModo() {
-      const cualquiera = $('igModo').value === 'cualquiera';
-      $('igPalabrasWrap').classList.toggle('ig-hidden', cualquiera);
-      $('igPalabras').required = !cualquiera;
-      actualizarChipsPalabras();
-    }
-
-    function leerPalabras() {
-      return $('igPalabras').value
-        .split(',')
-        .map((w) => norm(w))
-        .filter((w, i, arr) => w && arr.indexOf(w) === i);
-    }
-
-    function actualizarChipsPalabras() {
-      const box = $('igPalabrasChips');
-      if ($('igModo').value === 'cualquiera') {
-        box.innerHTML = '<span class="ig-kw">Se activará con cualquier comentario en esta publicación</span>';
-      } else {
-        const kws = leerPalabras();
-        box.innerHTML = kws.length
-          ? kws.map((k) => `<span class="ig-kw">Normalizada: ${esc(k)}</span>`).join('')
-          : '<span style="font-size:0.78rem; color:var(--text-muted)">Escribe al menos una palabra clave (sin importar acentos ni mayúsculas).</span>';
+        $('igPostsModal').classList.remove('ig-hidden');
       }
-      actualizarPreview();
-    }
 
-    function agregarRespuesta(valor = '', enfocar = true) {
-      const row = document.createElement('div');
-      row.className = 'ig-dyn-row';
-      row.innerHTML = `
+      function cerrarSelectorPosts() {
+        $('igPostsModal').classList.add('ig-hidden');
+      }
+
+      function seleccionarPost(id) {
+        postSeleccionadoId = id;
+        renderPostSeleccionado();
+        cerrarSelectorPosts();
+        actualizarPreview();
+      }
+
+      async function refrescarPostsDesdeModal() {
+        const btn = $('igRefreshPostsBtn');
+        btn.textContent = 'Actualizando...';
+        btn.disabled = true;
+        await cargarPostsReales({ refresh: true });
+        btn.textContent = '↻ Actualizar';
+        btn.disabled = false;
+        abrirSelectorPosts();
+      }
+
+      function alCambiarModo() {
+        const cualquiera = $('igModo').value === 'cualquiera';
+        $('igPalabrasWrap').classList.toggle('ig-hidden', cualquiera);
+        $('igPalabras').required = !cualquiera;
+        actualizarChipsPalabras();
+      }
+
+      function leerPalabras() {
+        return $('igPalabras').value
+          .split(',')
+          .map((w) => norm(w))
+          .filter((w, i, arr) => w && arr.indexOf(w) === i);
+      }
+
+      function actualizarChipsPalabras() {
+        const box = $('igPalabrasChips');
+        if ($('igModo').value === 'cualquiera') {
+          box.innerHTML = '<span class="ig-kw">Se activará con cualquier comentario en esta publicación</span>';
+        } else {
+          const kws = leerPalabras();
+          box.innerHTML = kws.length
+            ? kws.map((k) => `<span class="ig-kw">Normalizada: ${esc(k)}</span>`).join('')
+            : '<span style="font-size:0.78rem; color:var(--text-muted)">Escribe al menos una palabra clave (sin importar acentos ni mayúsculas).</span>';
+        }
+        actualizarPreview();
+      }
+
+      function agregarRespuesta(valor = '', enfocar = true) {
+        const row = document.createElement('div');
+        row.className = 'ig-dyn-row';
+        row.innerHTML = `
         <input type="text" class="ig-resp-input" placeholder="Ej. ¡Listo! Te envié DM 💙" value="${esc(valor)}" oninput="IG_DINAMICAS.actualizarPreview()">
         <button type="button" class="ig-icon-btn" title="Quitar variante" onclick="IG_DINAMICAS.quitarFila(this)">✕</button>
       `;
-      $('igRespuestasList').appendChild(row);
-      if (enfocar) row.querySelector('input').focus();
-      actualizarPreview();
-    }
+        $('igRespuestasList').appendChild(row);
+        if (enfocar) row.querySelector('input').focus();
+        actualizarPreview();
+      }
 
-    function agregarEnlace(texto = '', url = '', enfocar = true) {
-      const row = document.createElement('div');
-      row.className = 'ig-link-row';
-      row.innerHTML = `
+      function agregarEnlace(texto = '', url = '', enfocar = true, listId = 'igEnlacesList') {
+        const contenedor = $(listId);
+        if (!contenedor) return;
+        if (listId !== 'igEnlacesList' && contenedor.children.length >= 3) {
+          mostrarAlerta('Instagram permite máximo 3 botones en esta tarjeta.', false);
+          return;
+        }
+        const row = document.createElement('div');
+        row.className = 'ig-link-row';
+        row.innerHTML = `
         <input type="text" class="ig-enlace-texto" placeholder="Texto del botón (máx. 20)" maxlength="20" value="${esc(texto)}" oninput="IG_DINAMICAS.actualizarPreview()">
         <input type="url" class="ig-enlace-url" placeholder="https://casagaviota.org.mx/..." value="${esc(url)}" oninput="IG_DINAMICAS.actualizarPreview()">
         <button type="button" class="ig-icon-btn" title="Quitar enlace" onclick="IG_DINAMICAS.quitarFila(this)">✕</button>
       `;
-      $('igEnlacesList').appendChild(row);
-      if (enfocar) row.querySelector('input').focus();
-      actualizarPreview();
-    }
-
-    function quitarFila(btn) {
-      const parent = btn.parentElement.parentElement;
-      if (parent.id === 'igRespuestasList' && parent.children.length <= 1) {
-        mostrarAlerta('Debe quedar al menos una respuesta pública al comentario.', false);
-        return;
+        contenedor.appendChild(row);
+        if (enfocar) row.querySelector('input').focus();
+        actualizarPreview();
       }
-      btn.parentElement.remove();
-      actualizarPreview();
-    }
 
-    function toggleFollowGate() {
-      $('igFollowFields').classList.toggle('ig-hidden', !$('igPedirSeguir').checked);
-      simDmStep = 'initial';
-      actualizarPreview();
-    }
-
-    function leerEstadoFormulario() {
-      const respuestas = [...document.querySelectorAll('.ig-resp-input')]
-        .map((i) => i.value.trim())
-        .filter(Boolean);
-      const enlaces = [...document.querySelectorAll('#igEnlacesList .ig-link-row')]
-        .map((r) => ({
-          texto: r.querySelector('.ig-enlace-texto').value.trim(),
-          url: r.querySelector('.ig-enlace-url').value.trim(),
-        }))
-        .filter((e) => e.texto || e.url);
-
-      const post = obtenerPost(postSeleccionadoId);
-      return {
-        id: $('igId').value || null,
-        mediaId: postSeleccionadoId,
-        mediaInfo: {
-          mediaType: post.mediaType,
-          tituloCorto: post.tituloCorto,
-          caption: post.caption,
-          imagenUrl: post.imagenUrl,
-          fecha: post.fecha,
-          gradient: post.gradient,
-          permalink: post.permalink,
-        },
-        nombre: $('igNombre').value.trim(),
-        activa: $('igActiva').checked,
-        expiraEn: $('igExpira').value,
-        modoCoincidencia: $('igModo').value,
-        palabrasClave: $('igModo').value === 'cualquiera' ? [] : leerPalabras(),
-        respuestasComentario: respuestas,
-        pedirSeguir: $('igPedirSeguir').checked,
-        mensajeInicialDM: $('igMsgInicial').value.trim(),
-        textoBotonInicial: $('igBtnInicial').value.trim() || 'Quiero la info',
-        mensajeNoSigue: $('igMsgNoSigue').value.trim(),
-        textoBotonReintentar: $('igBtnReintentar').value.trim() || 'Ya los sigo ✅',
-        mensajeEntrega: $('igMsgEntrega').value.trim(),
-        enlaces,
-      };
-    }
-
-    async function guardarFormulario(e) {
-      e.preventDefault();
-      const data = leerEstadoFormulario();
-
-      if (!data.nombre) return mostrarAlerta('Escribe un nombre para identificar la dinámica.', false);
-      if (data.modoCoincidencia !== 'cualquiera' && !data.palabrasClave.length) {
-        return mostrarAlerta('Agrega al menos una palabra clave.', false);
+      function quitarFila(btn) {
+        const parent = btn.parentElement.parentElement;
+        if (parent.id === 'igRespuestasList' && parent.children.length <= 1) {
+          mostrarAlerta('Debe quedar al menos una respuesta pública al comentario.', false);
+          return;
+        }
+        btn.parentElement.remove();
+        actualizarPreview();
       }
-      if (!data.respuestasComentario.length) {
-        return mostrarAlerta('Agrega al menos una respuesta pública al comentario.', false);
+
+      function toggleFollowGate() {
+        const activo = $('igPedirSeguir').checked;
+        $('igFollowFields').classList.toggle('ig-hidden', !activo);
+        $('igPodcastAvisoFG').classList.toggle('ig-hidden', activo);
+        $('igExtraAvisoFG').classList.toggle('ig-hidden', activo);
+        simDmStep = 'initial';
+        simIntentos = 0;
+        actualizarPreview();
       }
-      if (!data.mensajeEntrega) {
-        return mostrarAlerta('Escribe el mensaje final que se enviará por DM.', false);
+
+      function togglePodcast() {
+        $('igPodcastFields').classList.toggle('ig-hidden', !$('igPodcastActivo').checked);
+        actualizarPreview();
       }
-      for (const link of data.enlaces) {
-        if (!link.texto || !/^https?:\/\/\S+$/i.test(link.url)) {
-          return mostrarAlerta('Cada botón de enlace debe tener texto y una URL válida que empiece con https://', false);
+
+      function leerEnlacesDe(listId) {
+        return [...document.querySelectorAll(`#${listId} .ig-link-row`)]
+          .map((r) => ({
+            texto: r.querySelector('.ig-enlace-texto').value.trim(),
+            url: r.querySelector('.ig-enlace-url').value.trim(),
+          }))
+          .filter((e) => e.texto || e.url);
+      }
+
+      function leerEstadoFormulario() {
+        const respuestas = [...document.querySelectorAll('.ig-resp-input')]
+          .map((i) => i.value.trim())
+          .filter(Boolean);
+        const enlaces = leerEnlacesDe('igEnlacesList');
+        const enlacesPodcast = leerEnlacesDe('igEnlacesPodcastList');
+        const enlacesExtra = leerEnlacesDe('igEnlacesExtraList');
+
+        const post = obtenerPost(postSeleccionadoId);
+        const expiraEn = $('igExpira').value;
+        return {
+          id: $('igId').value || null,
+          mediaId: postSeleccionadoId,
+          mediaInfo: {
+            mediaType: post.mediaType,
+            tituloCorto: post.tituloCorto,
+            caption: post.caption,
+            imagenUrl: post.imagenUrl,
+            fecha: post.fecha,
+            gradient: post.gradient,
+            permalink: post.permalink,
+          },
+          nombre: $('igNombre').value.trim(),
+          activa: $('igActiva').checked,
+          expiraEn,
+          expiraHora: expiraEn ? $('igExpiraHora').value : '',
+          modoCoincidencia: $('igModo').value,
+          palabrasClave: $('igModo').value === 'cualquiera' ? [] : leerPalabras(),
+          respuestasComentario: respuestas,
+          pedirSeguir: $('igPedirSeguir').checked,
+          mensajeInicialDM: $('igMsgInicial').value.trim(),
+          textoBotonInicial: $('igBtnInicial').value.trim() || 'Quiero la info',
+          maxReintentosSeguir: parseInt($('igMaxReintentos').value, 10) || 0,
+          mensajeNoSigue: $('igMsgNoSigue').value.trim(),
+          mostrarBotonPerfil: $('igMostrarBotonPerfil').checked,
+          textoBotonPerfil: $('igBtnPerfil').value.trim() || 'Ir al perfil 💜',
+          textoBotonReintentar: $('igBtnReintentar').value.trim() || 'Ya los sigo ✅',
+          mensajeEntrega: $('igMsgEntrega').value.trim(),
+          enlaces,
+          podcastActivo: $('igPodcastActivo').checked,
+          mensajePodcast: $('igMsgPodcast').value.trim(),
+          enlacesPodcast,
+          mensajeExtra: $('igMsgExtra').value.trim(),
+          enlacesExtra,
+        };
+      }
+
+      async function guardarFormulario(e) {
+        e.preventDefault();
+        const data = leerEstadoFormulario();
+
+        if (!data.nombre) return mostrarAlerta('Escribe un nombre para identificar la dinámica.', false);
+        if (data.modoCoincidencia !== 'cualquiera' && !data.palabrasClave.length) {
+          return mostrarAlerta('Agrega al menos una palabra clave.', false);
+        }
+        if (!data.respuestasComentario.length) {
+          return mostrarAlerta('Agrega al menos una respuesta pública al comentario.', false);
+        }
+        if (!data.mensajeEntrega) {
+          return mostrarAlerta('Escribe el mensaje principal (Paso 6) que se enviará por DM.', false);
+        }
+        for (const [lista, nombreSeccion] of [
+          [data.enlaces, 'Paso 6'],
+          [data.podcastActivo ? data.enlacesPodcast : [], 'Paso 7 (Podcast)'],
+          [data.enlacesExtra, 'Paso 8 (Extra)'],
+        ]) {
+          for (const link of lista) {
+            if (!link.texto || !/^https?:\/\/\S+$/i.test(link.url)) {
+              return mostrarAlerta(`En ${nombreSeccion}, cada botón debe tener texto y una URL válida que empiece con https://`, false);
+            }
+          }
+        }
+
+        const btn = $('igGuardarBtn');
+        const eraEdicion = Boolean(data.id);
+        if (btn) { btn.disabled = true; btn.textContent = 'Guardando...'; }
+        try {
+          await DATA_ADAPTER.guardarDinamica(data);
+          dinamicas = await DATA_ADAPTER.listarDinamicas();
+          volverDesdeEditor();
+          mostrarAlerta(eraEdicion ? 'Cambios guardados en la dinámica.' : 'Dinámica guardada correctamente.');
+        } catch (err) {
+          mostrarAlerta(err.message || 'No se pudo guardar la dinámica.', false);
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = 'Guardar dinámica'; }
         }
       }
 
-      const btn = $('igGuardarBtn');
-      const eraEdicion = Boolean(data.id);
-      if (btn) { btn.disabled = true; btn.textContent = 'Guardando...'; }
-      try {
-        await DATA_ADAPTER.guardarDinamica(data);
-        dinamicas = await DATA_ADAPTER.listarDinamicas();
-        volverDesdeEditor();
-        mostrarAlerta(eraEdicion ? 'Cambios guardados en la dinámica.' : 'Dinámica guardada correctamente.');
-      } catch (err) {
-        mostrarAlerta(err.message || 'No se pudo guardar la dinámica.', false);
-      } finally {
-        if (btn) { btn.disabled = false; btn.textContent = 'Guardar dinámica'; }
+      // ─── Simulador interactivo de teléfono ───
+      function cambiarTabPreview(tab) {
+        simTab = tab;
+        $('igPrevTabCmt').classList.toggle('active', tab === 'comentario');
+        $('igPrevTabDm').classList.toggle('active', tab === 'dm');
+        $('igPrevComentario').classList.toggle('ig-hidden', tab !== 'comentario');
+        $('igPrevDm').classList.toggle('ig-hidden', tab !== 'dm');
+        actualizarPreview();
       }
-    }
 
-    // ─── Simulador interactivo de teléfono ───
-    function cambiarTabPreview(tab) {
-      simTab = tab;
-      $('igPrevTabCmt').classList.toggle('active', tab === 'comentario');
-      $('igPrevTabDm').classList.toggle('active', tab === 'dm');
-      $('igPrevComentario').classList.toggle('ig-hidden', tab !== 'comentario');
-      $('igPrevDm').classList.toggle('ig-hidden', tab !== 'dm');
-      actualizarPreview();
-    }
+      function coincideComentario(texto, data) {
+        if (data.modoCoincidencia === 'cualquiera') return Boolean(norm(texto));
+        const t = norm(texto);
+        if (!t) return false;
+        if (data.modoCoincidencia === 'exacta') return data.palabrasClave.includes(t);
+        const palabras = t.split(' ');
+        return data.palabrasClave.some((kw) => kw.includes(' ') ? t.includes(kw) : palabras.includes(kw));
+      }
 
-    function coincideComentario(texto, data) {
-      if (data.modoCoincidencia === 'cualquiera') return Boolean(norm(texto));
-      const t = norm(texto);
-      if (!t) return false;
-      if (data.modoCoincidencia === 'exacta') return data.palabrasClave.includes(t);
-      const palabras = t.split(' ');
-      return data.palabrasClave.some((kw) => kw.includes(' ') ? t.includes(kw) : palabras.includes(kw));
-    }
+      function actualizarPreview() {
+        const data = leerEstadoFormulario();
+        $('igActivaLabel').textContent = data.activa ? 'Dinámica activa' : 'Dinámica pausada';
 
-    function actualizarPreview() {
-      const data = leerEstadoFormulario();
-      $('igActivaLabel').textContent = data.activa ? 'Dinámica activa' : 'Dinámica pausada';
+        const len = $('igMsgEntrega').value.length;
+        const counter = $('igCharCount');
+        const limite = !data.pedirSeguir && data.enlaces.length ? 640 : 1000;
+        counter.textContent = `${len} / ${limite} caracteres`;
+        counter.classList.toggle('warn', len > limite * 0.85);
 
-      const len = $('igMsgEntrega').value.length;
-      const counter = $('igCharCount');
-      const limite = !data.pedirSeguir && data.enlaces.length ? 640 : 1000;
-      counter.textContent = `${len} / ${limite} caracteres`;
-      counter.classList.toggle('warn', len > limite * 0.85);
+        const lenExtra = $('igMsgExtra').value.length;
+        const counterExtra = $('igCharCountExtra');
+        if (counterExtra) {
+          counterExtra.textContent = `${lenExtra} / 1000 caracteres`;
+          counterExtra.classList.toggle('warn', lenExtra > 850);
+        }
 
-      const post = obtenerPost(data.mediaId, data.mediaInfo);
-      const art = $('igSimPostArt');
-      art.style.background = post.gradient;
-      art.innerHTML = renderMediaInner(post);
-      $('igSimPostCap').textContent = post.caption;
+        const post = obtenerPost(data.mediaId, data.mediaInfo);
+        const art = $('igSimPostArt');
+        art.style.background = post.gradient;
+        art.innerHTML = renderMediaInner(post);
+        $('igSimPostCap').textContent = post.caption;
 
-      simularComentario();
-      renderSimDM(data);
-    }
+        simularComentario();
+        renderSimDM(data);
+      }
 
-    function simularComentario() {
-      const data = leerEstadoFormulario();
-      const texto = $('igSimCommentInput').value.trim();
-      const match = coincideComentario(texto, data);
+      function simularComentario() {
+        const data = leerEstadoFormulario();
+        const texto = $('igSimCommentInput').value.trim();
+        const match = coincideComentario(texto, data);
 
-      $('igSimMatchBadge').innerHTML = match
-        ? '<div class="ig-sim-match yes">✓ Coincide: el bot responderá el comentario y enviará DM.</div>'
-        : '<div class="ig-sim-match no">✕ No coincide con la palabra clave: el bot ignorará este comentario.</div>';
+        $('igSimMatchBadge').innerHTML = match
+          ? '<div class="ig-sim-match yes">✓ Coincide: el bot responderá el comentario y enviará DM.</div>'
+          : '<div class="ig-sim-match no">✕ No coincide con la palabra clave: el bot ignorará este comentario.</div>';
 
-      const variante = data.respuestasComentario.length
-        ? data.respuestasComentario[Math.floor(Math.random() * data.respuestasComentario.length)]
-        : '(Agrega una respuesta pública)';
+        const variante = data.respuestasComentario.length
+          ? data.respuestasComentario[Math.floor(Math.random() * data.respuestasComentario.length)]
+          : '(Agrega una respuesta pública)';
 
-      const handle = cuentaIG?.username || 'casagaviotaac';
-      $('igSimThread').innerHTML = texto ? `
+        const handle = cuentaIG?.username || 'casagaviotaac';
+        $('igSimThread').innerHTML = texto ? `
         <div class="ig-sim-cmt"><strong>usuaria_demo</strong> ${esc(texto)}</div>
         ${match ? `
           <div class="ig-sim-cmt reply">
@@ -2627,152 +3593,194 @@
           </div>
         ` : ''}
       ` : '';
-    }
+      }
 
-    function alternarSimSeguidor() {
-      simUserFollows = !simUserFollows;
-      const btn = $('igSimFollowToggle');
-      btn.textContent = simUserFollows ? 'Sí nos sigue ✓' : 'No nos sigue';
-      btn.className = 'ig-sim-pill-btn ' + (simUserFollows ? 'following' : 'not-following');
-      renderSimDM(leerEstadoFormulario());
-    }
+      function alternarSimSeguidor() {
+        simUserFollows = !simUserFollows;
+        const btn = $('igSimFollowToggle');
+        btn.textContent = simUserFollows ? 'Sí nos sigue ✓' : 'No nos sigue';
+        btn.className = 'ig-sim-pill-btn ' + (simUserFollows ? 'following' : 'not-following');
+        renderSimDM(leerEstadoFormulario());
+      }
 
-    function reiniciarSimDM() {
-      simDmStep = 'initial';
-      renderSimDM(leerEstadoFormulario());
-    }
+      function reiniciarSimDM() {
+        simDmStep = 'initial';
+        simIntentos = 0;
+        renderSimDM(leerEstadoFormulario());
+      }
 
-    function simClickBotonInicial() {
-      simDmStep = simUserFollows ? 'delivered' : 'asked_follow';
-      renderSimDM(leerEstadoFormulario());
-    }
+      function simClickBotonInicial() {
+        simIntentos = 0;
+        simDmStep = simUserFollows ? 'delivered' : 'asked_follow';
+        renderSimDM(leerEstadoFormulario());
+      }
 
-    function simClickYaSigo() {
-      simUserFollows = true;
-      const btn = $('igSimFollowToggle');
-      btn.textContent = 'Sí nos sigue ✓';
-      btn.className = 'ig-sim-pill-btn following';
-      simDmStep = 'delivered';
-      renderSimDM(leerEstadoFormulario());
-    }
+      function simClickYaSigo() {
+        const data = leerEstadoFormulario();
+        if (simUserFollows) {
+          simDmStep = 'delivered';
+          renderSimDM(data);
+          return;
+        }
+        simIntentos += 1;
+        if (data.maxReintentosSeguir > 0 && simIntentos >= data.maxReintentosSeguir) {
+          simDmStep = 'delivered_cortesia';
+        } else {
+          simDmStep = 'asked_follow';
+        }
+        renderSimDM(data);
+      }
 
-    function renderSimDM(data) {
-      const html = [];
+      function renderSimDM(data) {
+        const html = [];
+        const handle = cuentaIG?.username || 'casagaviota';
+        const urlPerfil = `https://www.instagram.com/${handle}/`;
 
-      if (!data.pedirSeguir) {
-        html.push('<div class="ig-dm-note">Private Reply directo (sin verificación de seguidor)</div>');
-        html.push(renderTarjetaEntrega(data));
-      } else {
-        html.push('<div class="ig-dm-note">1. Private Reply inicial (1 solo mensaje permitido por Meta)</div>');
-        html.push(`
+        if (!data.pedirSeguir) {
+          html.push('<div class="ig-dm-note">Private Reply directo (1 solo DM permitido sin Follow-gate)</div>');
+          html.push(renderBloqueDM(data.mensajeEntrega, data.enlaces));
+          if (data.podcastActivo || data.mensajeExtra || data.enlacesExtra.length) {
+            html.push('<div class="ig-dm-note">⚠️ Pasos 7 y 8 omitidos porque el Follow-gate está apagado</div>');
+          }
+        } else {
+          html.push('<div class="ig-dm-note">1. Private Reply inicial (1 solo mensaje permitido por Meta)</div>');
+          html.push(`
           <div class="ig-dm-card">
             <div class="ig-dm-card-text">${esc(data.mensajeInicialDM || 'Escribe tu mensaje inicial...')}</div>
             <button type="button" class="ig-dm-card-btn" onclick="IG_DINAMICAS.simClickBotonInicial()">${esc(data.textoBotonInicial)}</button>
           </div>
         `);
 
-        if (simDmStep === 'asked_follow') {
-          html.push(`<div class="ig-dm-bubble user">${esc(data.textoBotonInicial)}</div>`);
-          html.push('<div class="ig-dm-note">API consulta is_user_follow_business → false</div>');
-          html.push(`
+          if (simDmStep === 'asked_follow') {
+            html.push(`<div class="ig-dm-bubble user">${esc(simIntentos ? data.textoBotonReintentar : data.textoBotonInicial)}</div>`);
+            const notaIntentos = data.maxReintentosSeguir === 0
+              ? 'is_user_follow_business → false (Modo estricto: exige seguir)'
+              : `is_user_follow_business → false (Reintento ${simIntentos}/${data.maxReintentosSeguir})`;
+            html.push(`<div class="ig-dm-note">${notaIntentos}</div>`);
+            const btnPerfilHtml = data.mostrarBotonPerfil
+              ? `<a class="ig-dm-card-btn" href="${esc(urlPerfil)}" target="_blank" rel="noopener noreferrer">${esc(data.textoBotonPerfil)} ↗</a>`
+              : '';
+            html.push(`
             <div class="ig-dm-card">
               <div class="ig-dm-card-text">${esc(data.mensajeNoSigue || 'Escribe el mensaje cuando no sigue...')}</div>
+              ${btnPerfilHtml}
               <button type="button" class="ig-dm-card-btn" onclick="IG_DINAMICAS.simClickYaSigo()">${esc(data.textoBotonReintentar)}</button>
             </div>
           `);
+          }
+
+          if (simDmStep === 'delivered' || simDmStep === 'delivered_cortesia') {
+            html.push(`<div class="ig-dm-bubble user">${esc(simIntentos ? data.textoBotonReintentar : data.textoBotonInicial)}</div>`);
+            html.push(simDmStep === 'delivered_cortesia'
+              ? `<div class="ig-dm-note">Cortesía tras ${data.maxReintentosSeguir} intentos ✓</div>`
+              : '<div class="ig-dm-note">is_user_follow_business → true ✓</div>');
+
+            html.push('<div class="ig-dm-note">Paso 6 · Mensaje principal</div>');
+            html.push(renderBloqueDM(data.mensajeEntrega, data.enlaces));
+
+            const tienePod = data.podcastActivo && (data.mensajePodcast || data.enlacesPodcast.length);
+            if (tienePod) {
+              html.push('<div class="ig-dm-note">Paso 7 · Podcast (2º DM)</div>');
+              html.push(renderBloqueDM(data.mensajePodcast, data.enlacesPodcast));
+            }
+
+            const tieneExtra = Boolean(data.mensajeExtra || data.enlacesExtra.length);
+            if (tieneExtra) {
+              html.push('<div class="ig-dm-note">Paso 8 · Mensaje extra (DM adicional)</div>');
+              html.push(renderBloqueDM(data.mensajeExtra, data.enlacesExtra));
+            }
+          }
         }
 
-        if (simDmStep === 'delivered') {
-          html.push(`<div class="ig-dm-bubble user">${esc(data.textoBotonInicial)}</div>`);
-          html.push('<div class="ig-dm-note">API consulta is_user_follow_business → true ✓</div>');
-          html.push(renderTarjetaEntrega(data));
-        }
+        $('igDmStream').innerHTML = html.join('');
       }
 
-      $('igDmStream').innerHTML = html.join('');
-    }
+      function renderBloqueDM(texto, enlaces) {
+        const botones = (enlaces || [])
+          .filter((e) => e.texto && e.url)
+          .slice(0, 3)
+          .map((e) => `<a class="ig-dm-card-btn" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.texto)} ↗</a>`)
+          .join('');
 
-    function renderTarjetaEntrega(data) {
-      const botones = (data.enlaces || [])
-        .filter((e) => e.texto && e.url)
-        .map((e) => `<a class="ig-dm-card-btn" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.texto)} ↗</a>`)
-        .join('');
-
-      if (botones) {
-        return `
+        if (botones) {
+          return `
           <div class="ig-dm-card">
-            <div class="ig-dm-card-text">${esc(data.mensajeEntrega || 'Escribe el mensaje final...')}</div>
+            <div class="ig-dm-card-text">${esc(texto || 'Toca el botón para abrir el enlace:')}</div>
             ${botones}
           </div>
         `;
-      }
-      return `<div class="ig-dm-bubble bot">${esc(data.mensajeEntrega || 'Escribe el mensaje final...')}</div>`;
-    }
-
-    // ─── Inicialización ───
-    async function init() {
-      // Si se abrió el archivo directo (file://), entra en modo demo automáticamente
-      if (location.protocol === 'file:') {
-        entrarModoDemo();
-        return;
+        }
+        return `<div class="ig-dm-bubble bot">${esc(texto || 'Escribe el mensaje...')}</div>`;
       }
 
-      const guardada = cargarSesionGuardada();
-      if (guardada?.token) {
-        sesion = guardada;
-        $('igAppWrap').classList.remove('ig-hidden');
-        actualizarSidebarSesion();
-        irAPublicaciones();
-        await Promise.all([cargarDinamicasReales(), cargarPostsReales({ refresh: false })]);
-      } else {
-        mostrarVistaLogin();
+      // ─── Inicialización ───
+      async function init() {
+        // Si se abrió el archivo directo (file://), entra en modo demo automáticamente
+        if (location.protocol === 'file:') {
+          entrarModoDemo();
+          return;
+        }
+
+        const guardada = cargarSesionGuardada();
+        if (guardada?.token) {
+          sesion = guardada;
+          $('igAppWrap').classList.remove('ig-hidden');
+          actualizarSidebarSesion();
+          irAPublicaciones();
+          await Promise.all([cargarDinamicasReales(), cargarPostsReales({ refresh: false })]);
+        } else {
+          mostrarVistaLogin();
+        }
       }
-    }
 
-    document.addEventListener('DOMContentLoaded', init);
+      document.addEventListener('DOMContentLoaded', init);
 
-    return {
-      toggleEmergencia,
-      iniciarSesion,
-      cerrarSesion,
-      entrarModoDemo,
-      intentarConectarReal,
-      cargarPostsReales,
-      cargarMasPosts,
-      irAPublicaciones,
-      irAListado,
-      volverDesdeEditor,
-      filtrarFeed,
-      renderFeed,
-      abrirFormularioParaPost,
-      abrirFormulario,
-      filtrar,
-      renderLista,
-      toggleEstado,
-      eliminar,
-      abrirSelectorPosts,
-      cerrarSelectorPosts,
-      seleccionarPost,
-      refrescarPostsDesdeModal,
-      alCambiarModo,
-      actualizarChipsPalabras,
-      agregarRespuesta,
-      agregarEnlace,
-      quitarFila,
-      toggleFollowGate,
-      guardarFormulario,
-      cambiarTabPreview,
-      actualizarPreview,
-      simularComentario,
-      alternarSimSeguidor,
-      reiniciarSimDM,
-      simClickBotonInicial,
-      simClickYaSigo,
-    };
-  })();
-  /* ═════════════════════════════════════════════════════════════════════════
-     FIN JS TRASPASABLE A admin.html
-     ═════════════════════════════════════════════════════════════════════════ */
-</script>
+      return {
+        toggleEmergencia,
+        iniciarSesion,
+        cerrarSesion,
+        entrarModoDemo,
+        intentarConectarReal,
+        cargarPostsReales,
+        cargarMasPosts,
+        irAPublicaciones,
+        irAListado,
+        volverDesdeEditor,
+        filtrarFeed,
+        renderFeed,
+        abrirFormularioParaPost,
+        abrirFormulario,
+        filtrar,
+        renderLista,
+        toggleEstado,
+        eliminar,
+        abrirSelectorPosts,
+        cerrarSelectorPosts,
+        seleccionarPost,
+        refrescarPostsDesdeModal,
+        alCambiarModo,
+        actualizarChipsPalabras,
+        agregarRespuesta,
+        agregarEnlace,
+        quitarFila,
+        toggleFollowGate,
+        togglePodcast,
+        toggleInfo,
+        alCambiarFechaExpira,
+        guardarFormulario,
+        cambiarTabPreview,
+        actualizarPreview,
+        simularComentario,
+        alternarSimSeguidor,
+        reiniciarSimDM,
+        simClickBotonInicial,
+        simClickYaSigo,
+      };
+    })();
+    /* ═════════════════════════════════════════════════════════════════════════
+       FIN JS TRASPASABLE A admin.html
+       ═════════════════════════════════════════════════════════════════════════ */
+  </script>
 </body>
+
 </html>

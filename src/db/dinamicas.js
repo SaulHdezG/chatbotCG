@@ -11,6 +11,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const MODOS_COINCIDENCIA = ['contiene', 'exacta', 'cualquiera'];
+const DEFAULT_MAX_REINTENTOS = 3;
 
 const normalizarPalabra = (s) => String(s || '')
   .toLowerCase()
@@ -35,6 +36,27 @@ function sanitizarMediaInfo(info) {
     gradient: limpiarTexto(info.gradient, 160),
     permalink: limpiarTexto(info.permalink, 500),
   };
+}
+
+function validarListaEnlaces(rawEnlaces, { max = 3, etiqueta = 'mensaje' } = {}) {
+  const lista = Array.isArray(rawEnlaces) ? rawEnlaces : [];
+  const enlaces = [];
+  for (const e of lista) {
+    const texto = limpiarTexto(e?.texto, 20);
+    const url = limpiarTexto(e?.url, 500);
+    if (!texto && !url) continue;
+    if (!texto) {
+      return { ok: false, error: `Cada botón de enlace en ${etiqueta} necesita un texto (máx. 20 caracteres).` };
+    }
+    if (!/^https?:\/\/[^\s)]+$/i.test(url)) {
+      return { ok: false, error: `El enlace de "${texto}" (${etiqueta}) debe empezar con http:// o https:// y no llevar espacios.` };
+    }
+    enlaces.push({ texto, url });
+  }
+  if (enlaces.length > max) {
+    return { ok: false, error: `En ${etiqueta} puedes agregar como máximo ${max} botón(es) con enlace.` };
+  }
+  return { ok: true, enlaces };
 }
 
 function validarDinamica(body) {
@@ -84,49 +106,75 @@ function validarDinamica(body) {
   );
   const textoBotonInicial = limpiarTexto(body.textoBotonInicial || 'Quiero la info', 20);
   const mensajeNoSigue = limpiarTexto(
-    body.mensajeNoSigue || '¡Casi listo! Antes de enviarte el enlace, síguenos en Instagram y toca aquí para verificar 💜',
+    body.mensajeNoSigue || '¡Casi listo! Antes de enviarte el enlace, síguenos en @casagaviota y toca aquí para verificar 💜',
     640
   );
   const textoBotonReintentar = limpiarTexto(body.textoBotonReintentar || 'Ya los sigo ✅', 20);
+  const mostrarBotonPerfil = body.mostrarBotonPerfil !== false;
+  const textoBotonPerfil = limpiarTexto(body.textoBotonPerfil || 'Ir al perfil 💜', 20);
 
-  const rawEnlaces = Array.isArray(body.enlaces) ? body.enlaces : [];
-  const enlaces = [];
-  for (const e of rawEnlaces) {
-    const texto = limpiarTexto(e?.texto, 20);
-    const url = limpiarTexto(e?.url, 500);
-    if (!texto && !url) continue;
-    if (!texto) return { ok: false, error: 'Cada botón de enlace necesita un texto (máx. 20 caracteres).' };
-    if (!/^https?:\/\/[^\s)]+$/i.test(url)) {
-      return { ok: false, error: `El enlace de "${texto}" debe empezar con http:// o https:// y no llevar espacios.` };
+  // 0 = estricto (sí o sí debe seguir); 1..10 = entrega de cortesía al N-ésimo reintento
+  let maxReintentosSeguir = DEFAULT_MAX_REINTENTOS;
+  if (body.maxReintentosSeguir !== undefined && body.maxReintentosSeguir !== '') {
+    const n = Number(body.maxReintentosSeguir);
+    if (!Number.isInteger(n) || n < 0 || n > 10) {
+      return { ok: false, error: 'La cantidad de intentos antes de entregar el enlace debe ser 0 (estricto) o un entero entre 1 y 10.' };
     }
-    enlaces.push({ texto, url });
+    maxReintentosSeguir = n;
   }
 
-  const maxEnlaces = pedirSeguir ? 6 : 3;
-  if (enlaces.length > maxEnlaces) {
-    return {
-      ok: false,
-      error: pedirSeguir
-        ? 'Puedes agregar como máximo 6 botones con enlace.'
-        : 'Sin verificación de seguidor, Instagram permite máximo 3 botones en el mensaje inicial.',
-    };
-  }
+  // Paso 6: mensaje principal (obligatorio)
+  const maxEnlacesPrincipal = pedirSeguir ? 6 : 3;
+  const resEnlaces = validarListaEnlaces(body.enlaces, {
+    max: maxEnlacesPrincipal,
+    etiqueta: 'el mensaje principal (Paso 6)',
+  });
+  if (!resEnlaces.ok) return resEnlaces;
+  const enlaces = resEnlaces.enlaces;
 
   const mensajeEntregaRaw = String(body.mensajeEntrega ?? '').trim();
   if (!mensajeEntregaRaw) {
-    return { ok: false, error: 'Escribe el mensaje final que se enviará por DM.' };
+    return { ok: false, error: 'Escribe el mensaje principal (Paso 6) que se enviará por DM.' };
   }
   const limiteMensaje = !pedirSeguir && enlaces.length > 0 ? 640 : 1000;
   if (mensajeEntregaRaw.length > limiteMensaje) {
     return {
       ok: false,
-      error: `El mensaje final supera el límite de ${limiteMensaje} caracteres permitido por Instagram.`,
+      error: `El mensaje principal (Paso 6) supera el límite de ${limiteMensaje} caracteres permitido por Instagram.`,
     };
   }
 
+  // Paso 7: mensaje opcional de Podcast (si queda apagado o vacío, no afecta en nada)
+  const podcastActivo = Boolean(body.podcastActivo);
+  const mensajePodcastRaw = String(body.mensajePodcast ?? '').trim();
+  if (mensajePodcastRaw.length > 1000) {
+    return { ok: false, error: 'El mensaje del podcast (Paso 7) supera los 1000 caracteres.' };
+  }
+  const resEnlacesPodcast = validarListaEnlaces(body.enlacesPodcast, {
+    max: 3,
+    etiqueta: 'el mensaje del podcast (Paso 7)',
+  });
+  if (!resEnlacesPodcast.ok) return resEnlacesPodcast;
+
+  // Paso 8: mensaje extra libre (si queda vacío, se guarda sin problema y no se manda)
+  const mensajeExtraRaw = String(body.mensajeExtra ?? '').trim();
+  if (mensajeExtraRaw.length > 1000) {
+    return { ok: false, error: 'El mensaje extra (Paso 8) supera los 1000 caracteres.' };
+  }
+  const resEnlacesExtra = validarListaEnlaces(body.enlacesExtra, {
+    max: 3,
+    etiqueta: 'el mensaje extra (Paso 8)',
+  });
+  if (!resEnlacesExtra.ok) return resEnlacesExtra;
+
+  // Fecha y hora de pausa automática (hora CDMX, UTC-6)
   const expiraEn = limpiarTexto(body.expiraEn, 10);
   if (expiraEn && !/^\d{4}-\d{2}-\d{2}$/.test(expiraEn)) {
-    return { ok: false, error: 'La fecha de expiración no tiene un formato válido (AAAA-MM-DD).' };
+    return { ok: false, error: 'La fecha de pausa no tiene un formato válido (AAAA-MM-DD).' };
+  }
+  const expiraHora = expiraEn ? limpiarTexto(body.expiraHora, 5) : '';
+  if (expiraHora && !/^([01]\d|2[0-3]):[0-5]\d$/.test(expiraHora)) {
+    return { ok: false, error: 'La hora de pausa no tiene un formato válido (HH:MM).' };
   }
 
   return {
@@ -137,6 +185,7 @@ function validarDinamica(body) {
       nombre,
       activa: body.activa !== false,
       expiraEn,
+      expiraHora,
       modoCoincidencia,
       palabrasClave,
       respuestasComentario,
@@ -145,19 +194,38 @@ function validarDinamica(body) {
       textoBotonInicial,
       mensajeNoSigue,
       textoBotonReintentar,
+      mostrarBotonPerfil,
+      textoBotonPerfil,
+      maxReintentosSeguir,
       mensajeEntrega: mensajeEntregaRaw,
       enlaces,
+      podcastActivo,
+      mensajePodcast: mensajePodcastRaw,
+      enlacesPodcast: resEnlacesPodcast.enlaces,
+      mensajeExtra: mensajeExtraRaw,
+      enlacesExtra: resEnlacesExtra.enlaces,
     },
   };
 }
 
+function fechaLimiteExpiracion(dinamica) {
+  if (!dinamica?.expiraEn) return null;
+  const hora = dinamica.expiraHora && /^([01]\d|2[0-3]):[0-5]\d$/.test(dinamica.expiraHora)
+    ? `${dinamica.expiraHora}:59`
+    : '23:59:59';
+  const limite = new Date(`${dinamica.expiraEn}T${hora}-06:00`);
+  return Number.isNaN(limite.getTime()) ? null : limite;
+}
+
+function estaExpirada(dinamica, ahora = new Date()) {
+  const limite = fechaLimiteExpiracion(dinamica);
+  if (!limite) return false;
+  return ahora > limite;
+}
+
 function estaVigente(dinamica, ahora = new Date()) {
   if (!dinamica?.activa) return false;
-  if (!dinamica.expiraEn) return true;
-  // Expira al terminar el día indicado (hora Ciudad de México aprox. UTC-6 -> usamos fin de día local/ISO)
-  const limite = new Date(`${dinamica.expiraEn}T23:59:59-06:00`);
-  if (Number.isNaN(limite.getTime())) return true;
-  return ahora <= limite;
+  return !estaExpirada(dinamica, ahora);
 }
 
 // ─── Almacén en archivo local (pruebas sin MONGO_URI) ────────────
@@ -294,6 +362,7 @@ function almacenMongo() {
     nombre: { type: String, required: true },
     activa: { type: Boolean, default: true, index: true },
     expiraEn: { type: String, default: '' },
+    expiraHora: { type: String, default: '' },
     modoCoincidencia: { type: String, enum: MODOS_COINCIDENCIA, default: 'contiene' },
     palabrasClave: { type: [String], default: [] },
     respuestasComentario: { type: [String], default: [] },
@@ -302,8 +371,16 @@ function almacenMongo() {
     textoBotonInicial: { type: String, default: 'Quiero la info' },
     mensajeNoSigue: { type: String, default: '' },
     textoBotonReintentar: { type: String, default: 'Ya los sigo ✅' },
+    mostrarBotonPerfil: { type: Boolean, default: true },
+    textoBotonPerfil: { type: String, default: 'Ir al perfil 💜' },
+    maxReintentosSeguir: { type: Number, default: DEFAULT_MAX_REINTENTOS },
     mensajeEntrega: { type: String, required: true },
     enlaces: { type: [enlaceSchema], default: [] },
+    podcastActivo: { type: Boolean, default: false },
+    mensajePodcast: { type: String, default: '' },
+    enlacesPodcast: { type: [enlaceSchema], default: [] },
+    mensajeExtra: { type: String, default: '' },
+    enlacesExtra: { type: [enlaceSchema], default: [] },
     stats: {
       comentarios: { type: Number, default: 0 },
       dmsEnviados: { type: Number, default: 0 },
@@ -401,4 +478,12 @@ function almacenDinamicas() {
   return _almacen;
 }
 
-module.exports = { almacenDinamicas, validarDinamica, normalizarPalabra, estaVigente };
+module.exports = {
+  almacenDinamicas,
+  validarDinamica,
+  normalizarPalabra,
+  estaVigente,
+  estaExpirada,
+  fechaLimiteExpiracion,
+  DEFAULT_MAX_REINTENTOS,
+};
