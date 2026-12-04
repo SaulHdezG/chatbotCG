@@ -7,18 +7,20 @@
 //  - Encola envíos con pausa controlada (anti rate-limit)
 //  - Responde comentario público (texto rotativo) + 1 Private Reply
 //  - Atiende botones postback (prefijo "DINAMICA:") con verificación
-//    de seguidor (is_user_follow_business) y entrega de cortesía al 3er reintento
+//    de seguidor (is_user_follow_business), botón directo al perfil,
+//    intentos configurables (estricto o cortesía) y envío secuencial
+//    de Paso 6 (principal) -> Paso 7 (podcast) -> Paso 8 (extra libre)
 //  - NUNCA toca las sesiones ni los flujos del chatbot Gavi
 // ═══════════════════════════════════════════════════════════════
-const { almacenDinamicas, normalizarPalabra } = require('../../db/dinamicas');
+const { almacenDinamicas, normalizarPalabra, DEFAULT_MAX_REINTENTOS } = require('../../db/dinamicas');
 
 const GRAPH_VERSION = 'v23.0';
 const PREFIJO_POSTBACK = 'DINAMICA:';
-const MAX_REINTENTOS_SEGUIR = 3;
 const PAUSA_COLA_MS = Number(process.env.IG_DINAMICAS_PAUSA_MS ?? 400);
+const PAUSA_ENTRE_DMS_MS = Number(process.env.IG_DINAMICAS_PAUSA_DMS_MS ?? 250);
 const CACHE_CUENTA_MS = 60 * 60 * 1000; // 1 hora
 
-let cacheCuenta = { exp: 0, ids: new Set() };
+let cacheCuenta = { exp: 0, ids: new Set(), username: '' };
 let colaPromesa = Promise.resolve();
 const intentosMemoria = new Map(); // respaldo en memoria si no existe log reciente
 
@@ -80,18 +82,19 @@ async function fetchMeta(url, opciones = {}) {
   }
 }
 
-// Obtiene y cachea los IDs propios de la cuenta para no responderse a sí mismo
-async function obtenerIdsPropios() {
+// Obtiene y cachea los IDs propios y el @username de la cuenta (evita bucles y arma URL del perfil)
+async function obtenerCuentaPropia() {
   const ids = new Set();
   if (process.env.INSTAGRAM_ACCOUNT_ID) ids.add(String(process.env.INSTAGRAM_ACCOUNT_ID).trim());
 
-  if (cacheCuenta.exp > Date.now() && cacheCuenta.ids.size > 0) {
+  if (cacheCuenta.exp > Date.now() && (cacheCuenta.ids.size > 0 || cacheCuenta.username)) {
     cacheCuenta.ids.forEach((id) => ids.add(id));
-    return ids;
+    return { ids, username: cacheCuenta.username };
   }
 
+  let username = (process.env.INSTAGRAM_USERNAME || '').trim().replace(/^@/, '');
   const cfg = configGraph();
-  if (!cfg.token) return ids;
+  if (!cfg.token) return { ids, username: username || 'casagaviota' };
 
   if (cfg.modo === 'instagram_login') {
     const r = await fetchMeta(cfg.urlConToken('/me?fields=user_id,id,username'), { headers: cfg.headers });
@@ -99,18 +102,19 @@ async function obtenerIdsPropios() {
       const perfil = Array.isArray(r.json?.data) ? r.json.data[0] : r.json;
       if (perfil?.user_id) ids.add(String(perfil.user_id));
       if (perfil?.id) ids.add(String(perfil.id));
+      if (perfil?.username) username = String(perfil.username).trim().replace(/^@/, '');
     }
   } else {
-    const r = await fetchMeta(cfg.urlConToken('/me?fields=instagram_business_account{id}'), { headers: cfg.headers });
-    if (r.ok && r.json?.instagram_business_account?.id) {
-      ids.add(String(r.json.instagram_business_account.id));
-    }
+    const r = await fetchMeta(cfg.urlConToken('/me?fields=instagram_business_account{id,username}'), { headers: cfg.headers });
+    const ig = r.ok ? r.json?.instagram_business_account : null;
+    if (ig?.id) ids.add(String(ig.id));
+    if (ig?.username) username = String(ig.username).trim().replace(/^@/, '');
   }
 
-  if (ids.size > 0) {
-    cacheCuenta = { exp: Date.now() + CACHE_CUENTA_MS, ids: new Set(ids) };
+  if (ids.size > 0 || username) {
+    cacheCuenta = { exp: Date.now() + CACHE_CUENTA_MS, ids: new Set(ids), username };
   }
-  return ids;
+  return { ids, username: username || 'casagaviota' };
 }
 
 // ─── Llamadas a Meta: comentario público, DM y verificación de seguidor ───
@@ -148,40 +152,38 @@ async function consultarSiSigue(senderId) {
 }
 
 // ─── Plantillas de botones ───
-function plantillaPostback(texto, tituloBoton, payload) {
+function plantillaBotones(texto, botones) {
   return {
     attachment: {
       type: 'template',
       payload: {
         template_type: 'button',
         text: String(texto || '').slice(0, 640),
-        buttons: [
-          {
-            type: 'postback',
-            title: String(tituloBoton || 'Continuar').slice(0, 20),
-            payload: String(payload),
-          },
-        ],
+        buttons: botones.slice(0, 3),
       },
     },
   };
 }
 
-function plantillaEnlaces(texto, enlaces) {
-  return {
-    attachment: {
-      type: 'template',
-      payload: {
-        template_type: 'button',
-        text: String(texto || '').slice(0, 640),
-        buttons: enlaces.slice(0, 3).map((e) => ({
-          type: 'web_url',
-          url: e.url,
-          title: String(e.texto || 'Abrir enlace').slice(0, 20),
-        })),
-      },
+function plantillaPostback(texto, tituloBoton, payload) {
+  return plantillaBotones(texto, [
+    {
+      type: 'postback',
+      title: String(tituloBoton || 'Continuar').slice(0, 20),
+      payload: String(payload),
     },
-  };
+  ]);
+}
+
+function plantillaEnlaces(texto, enlaces) {
+  return plantillaBotones(
+    texto,
+    enlaces.slice(0, 3).map((e) => ({
+      type: 'web_url',
+      url: e.url,
+      title: String(e.texto || 'Abrir enlace').slice(0, 20),
+    }))
+  );
 }
 
 function enlacesComoTexto(texto, enlaces) {
@@ -189,40 +191,84 @@ function enlacesComoTexto(texto, enlaces) {
   return [texto, ...lineas].filter(Boolean).join('\n\n').slice(0, 1000);
 }
 
-// Envía el mensaje final + enlaces (respetando la regla de 1 solo mensaje en Private Reply)
-async function enviarEntregaFinal(recipient, dinamica, { esPrivateReplyUnico = false } = {}) {
-  const texto = String(dinamica.mensajeEntrega || '').trim();
-  const enlaces = Array.isArray(dinamica.enlaces) ? dinamica.enlaces.filter((e) => e?.texto && e?.url) : [];
+// Envía un bloque de mensaje (texto + botones opcionales) respetando los límites de Instagram
+async function enviarBloqueMensaje(recipient, textoRaw, enlacesRaw, { esPrivateReplyUnico = false } = {}) {
+  const texto = String(textoRaw || '').trim();
+  const enlaces = Array.isArray(enlacesRaw) ? enlacesRaw.filter((e) => e?.texto && e?.url) : [];
+
+  if (!texto && !enlaces.length) return false;
 
   if (!enlaces.length) {
     return enviarDM(recipient, { text: texto.slice(0, 1000) });
   }
 
+  const textoTarjeta = texto || 'Toca el botón para abrir el enlace:';
+
   // En Private Reply directo (sin follow-gate) Meta solo permite 1 petición por comment_id
   if (esPrivateReplyUnico) {
-    const ok = await enviarDM(recipient, plantillaEnlaces(texto, enlaces));
+    const ok = await enviarDM(recipient, plantillaEnlaces(textoTarjeta, enlaces));
     if (ok) return true;
     return enviarDM(recipient, { text: enlacesComoTexto(texto, enlaces) });
   }
 
-  // En ventana de 24 h (después de tocar el botón) sí podemos enviar varios mensajes si hace falta
-  if (texto.length <= 640 && enlaces.length <= 3) {
-    const ok = await enviarDM(recipient, plantillaEnlaces(texto, enlaces));
+  // En ventana de 24 h (después de tocar el botón) podemos enviar texto + tarjetas si excede 640 chars o 3 botones
+  if (textoTarjeta.length <= 640 && enlaces.length <= 3) {
+    const ok = await enviarDM(recipient, plantillaEnlaces(textoTarjeta, enlaces));
     if (ok) return true;
     return enviarDM(recipient, { text: enlacesComoTexto(texto, enlaces) });
   }
 
-  let enviado = await enviarDM(recipient, { text: texto.slice(0, 1000) });
+  let enviado = texto ? await enviarDM(recipient, { text: texto.slice(0, 1000) }) : false;
   for (let i = 0; i < enlaces.length; i += 3) {
     const grupo = enlaces.slice(i, i + 3);
     const okGrupo = await enviarDM(recipient, plantillaEnlaces('Aquí tienes los enlaces:', grupo));
     if (!okGrupo) {
-      await enviarDM(recipient, { text: enlacesComoTexto('', grupo) });
+      const okTxt = await enviarDM(recipient, { text: enlacesComoTexto('', grupo) });
+      if (okTxt) enviado = true;
     } else {
       enviado = true;
     }
   }
   return enviado;
+}
+
+// Envía la entrega completa: Paso 6 (obligatorio) -> Paso 7 (podcast, si activo y no vacío) -> Paso 8 (extra, si no vacío)
+async function enviarEntregaFinal(recipient, dinamica, { esPrivateReplyUnico = false } = {}) {
+  const okPrincipal = await enviarBloqueMensaje(recipient, dinamica.mensajeEntrega, dinamica.enlaces, {
+    esPrivateReplyUnico,
+  });
+
+  // Sin follow-gate (comment_id), Meta solo permite 1 Private Reply; los pasos 7 y 8 solo aplican en ventana de 24 h
+  if (!okPrincipal || esPrivateReplyUnico) {
+    return okPrincipal;
+  }
+
+  // Paso 7: Podcast (opcional; si está apagado o vacío se omite silenciosamente)
+  const enlacesPodcast = Array.isArray(dinamica.enlacesPodcast)
+    ? dinamica.enlacesPodcast.filter((e) => e?.texto && e?.url)
+    : [];
+  const tienePodcast = Boolean(dinamica.podcastActivo)
+    && (Boolean(String(dinamica.mensajePodcast || '').trim()) || enlacesPodcast.length > 0);
+  if (tienePodcast) {
+    await esperar(PAUSA_ENTRE_DMS_MS);
+    await enviarBloqueMensaje(recipient, dinamica.mensajePodcast, enlacesPodcast, {
+      esPrivateReplyUnico: false,
+    });
+  }
+
+  // Paso 8: Mensaje extra libre (opcional; si queda vacío se omite silenciosamente)
+  const enlacesExtra = Array.isArray(dinamica.enlacesExtra)
+    ? dinamica.enlacesExtra.filter((e) => e?.texto && e?.url)
+    : [];
+  const tieneExtra = Boolean(String(dinamica.mensajeExtra || '').trim()) || enlacesExtra.length > 0;
+  if (tieneExtra) {
+    await esperar(PAUSA_ENTRE_DMS_MS);
+    await enviarBloqueMensaje(recipient, dinamica.mensajeExtra, enlacesExtra, {
+      esPrivateReplyUnico: false,
+    });
+  }
+
+  return true;
 }
 
 // ─── Coincidencia de palabras clave ───
@@ -238,7 +284,6 @@ function coincideComentario(textoComentario, dinamica) {
     return palabras.includes(limpio);
   }
 
-  // Modo 'contiene': palabra completa (o frase exacta si la keyword tiene espacios)
   const tokens = limpio.split(' ');
   return palabras.some((kw) => (kw.includes(' ') ? limpio.includes(kw) : tokens.includes(kw)));
 }
@@ -267,7 +312,7 @@ async function manejarComentario(value) {
   if (parentId) return { atendido: false, motivo: 'respuesta_anidada' };
 
   // Ignorar comentarios hechos por la propia cuenta de Instagram
-  const idsPropios = await obtenerIdsPropios();
+  const { ids: idsPropios } = await obtenerCuentaPropia();
   if (fromId && idsPropios.has(fromId)) {
     return { atendido: false, motivo: 'comentario_propio' };
   }
@@ -378,7 +423,11 @@ async function manejarPostbackDinamica(senderId, payload) {
     return completarEntrega('entregado');
   }
 
-  // Contar intentos de "Ya los sigo" (al 3er reintento entregamos de cortesía por posible caché de Meta)
+  // Intentos configurables por dinámica: 0 = estricto; >0 = entrega de cortesía al N-ésimo reintento
+  const maxIntentos = Number.isInteger(dinamica.maxReintentosSeguir)
+    ? dinamica.maxReintentosSeguir
+    : DEFAULT_MAX_REINTENTOS;
+
   const previos = Math.max(log?.intentosVerificacion || 0, intentosMemoria.get(claveMem) || 0);
   const intentos = accion === 'RETRY' ? previos + 1 : previos;
   intentosMemoria.set(claveMem, intentos);
@@ -391,28 +440,38 @@ async function manejarPostbackDinamica(senderId, payload) {
     });
   }
 
-  if (accion === 'RETRY' && intentos >= MAX_REINTENTOS_SEGUIR) {
+  if (maxIntentos > 0 && accion === 'RETRY' && intentos >= maxIntentos) {
     return completarEntrega('entregado_cortesia');
   }
 
   const textoBase = dinamica.mensajeNoSigue
-    || '¡Casi listo! Antes de enviarte el enlace, síguenos en Instagram y toca aquí para verificar 💜';
+    || '¡Casi listo! Antes de enviarte el enlace, síguenos en @casagaviota y toca aquí para verificar 💜';
   const textoConAviso = accion === 'RETRY'
     ? `${textoBase}\n\n(A veces Instagram tarda unos segundos en actualizarlo; intenta tocar el botón de nuevo.)`
     : textoBase;
 
-  const msgReintento = plantillaPostback(
-    textoConAviso,
-    dinamica.textoBotonReintentar || 'Ya los sigo ✅',
-    `${PREFIJO_POSTBACK}RETRY:${dinamica.id}`
-  );
-  await enviarDM(recipient, msgReintento);
+  const botonesNoSigue = [];
+  if (dinamica.mostrarBotonPerfil !== false) {
+    const { username } = await obtenerCuentaPropia();
+    botonesNoSigue.push({
+      type: 'web_url',
+      url: `https://www.instagram.com/${username || 'casagaviota'}/`,
+      title: String(dinamica.textoBotonPerfil || 'Ir al perfil 💜').slice(0, 20),
+    });
+  }
+  botonesNoSigue.push({
+    type: 'postback',
+    title: String(dinamica.textoBotonReintentar || 'Ya los sigo ✅').slice(0, 20),
+    payload: `${PREFIJO_POSTBACK}RETRY:${dinamica.id}`,
+  });
 
-  return { atendido: true, estado: 'no_sigue', intentos };
+  await enviarDM(recipient, plantillaBotones(textoConAviso, botonesNoSigue));
+
+  return { atendido: true, estado: 'no_sigue', intentos, maxIntentos };
 }
 
 function _resetEstadoInterno() {
-  cacheCuenta = { exp: 0, ids: new Set() };
+  cacheCuenta = { exp: 0, ids: new Set(), username: '' };
   intentosMemoria.clear();
 }
 
