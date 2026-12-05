@@ -37,6 +37,11 @@ app.use(express.urlencoded({ limit: '10mb', extended: true }));
 // Servir la carpeta estatica public para la interfaz admin.html
 app.use(express.static('public'));
 
+// redirigir raiz al panel de administracion
+app.get('/', (req, res) => {
+  res.redirect('/admin.html');
+});
+
 
 app.use('/api/whatsapp/webhook', whatsappWebhook);
 app.use('/api/instagram/webhook', instagramWebhook);
@@ -149,7 +154,7 @@ app.post('/api/admin/send-campaign', auth(), upload.array('imagen', 10), async (
     // Límite de peso total de los PDF adjuntos
     const pesoPdfs = pdfs.reduce((total, f) => total + f.size, 0);
     if (pesoPdfs > 20 * 1024 * 1024) {
-      pdfs.forEach(f => fs.unlink(f.path, () => {}));
+      pdfs.forEach(f => fs.unlink(f.path, () => { }));
       return res.status(400).json({ success: false, error: 'Los PDF pesan más de 20 MB en total. Sube archivos más ligeros.' });
     }
 
@@ -173,7 +178,7 @@ app.post('/api/admin/send-campaign', auth(), upload.array('imagen', 10), async (
     }
 
     // Los PDF ya se enviaron como adjuntos: se borran del servidor
-    pdfs.forEach(f => fs.unlink(f.path, () => {}));
+    pdfs.forEach(f => fs.unlink(f.path, () => { }));
 
     await registrarCambio(req.usuario, {
       tipo: 'comunicado', seccion: 'Comunicados',
